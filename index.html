@@ -41,8 +41,9 @@ nav .wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:16px m
 .kicker{color:var(--gold);font-size:15px;font-weight:400;margin:0 0 18px}
 .hero h1{font-size:clamp(30px,4.4vw,52px);max-width:14em;text-wrap:balance;font-weight:500}
 .hero p.lead{font-size:17px;max-width:28em;margin:22px 0 0;color:#c3cde2}
-.search{margin-top:44px;background:rgba(255,255,255,.98);color:#0e1b33;border-radius:4px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;max-width:820px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.search{margin-top:44px;background:rgba(255,255,255,.98);color:#0e1b33;border-radius:4px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;max-width:980px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
 .search label{display:flex;flex-direction:column;font-size:12px;color:#66728a;padding:12px 18px;border-right:1px solid #e1e7f0}
+.search input{border:0;padding:2px 0;font:500 16px "Noto Sans KR",sans-serif;background:transparent;color:#0e1b33}
 .search select{border:0;padding:2px 0;font:500 16px "Noto Sans KR",sans-serif;background:transparent;color:#0e1b33;width:100%;cursor:pointer}
 .search .btn{border-radius:0 4px 4px 0;padding:0 32px}
 select,input,textarea{font:400 16px "Noto Sans KR",sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);width:100%}
@@ -104,6 +105,10 @@ dd{margin:0;color:#fff}
 footer{background:#081733;color:#9fb0cf;font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer b{color:#fff}
+.more-w{text-align:center;margin-top:44px}.more{background:none;color:var(--ink);border:1px solid var(--line);padding:14px 40px}.more:hover{background:var(--tint)}
+.desc{white-space:pre-line;font-size:15px;line-height:1.85;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.desc h4{margin:0 0 8px;font:500 16px "Noto Serif KR",serif}
+.card h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 dialog{border:0;padding:0;width:min(720px,94vw);max-height:90vh;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgba(6,14,32,.7)}
 .dlg-top{position:relative}
@@ -120,7 +125,7 @@ th{width:8em;color:var(--soft);font-weight:400;white-space:nowrap}
 td{font-weight:400}
 .dlg-b .btn{width:100%;margin-top:24px;text-align:center;text-decoration:none;display:block}
 @media(max-width:900px){.why .cols,.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.menu{display:none}.pts{grid-template-columns:minmax(0,1fr)}.search{grid-template-columns:repeat(2,minmax(0,1fr))}.search label{border-bottom:1px solid #e1e7f0}.search .btn{grid-column:1/-1;border-radius:0 0 4px 4px;min-height:52px}}
+@media(max-width:760px){.menu{display:none}.pts{grid-template-columns:minmax(0,1fr)}.search{grid-template-columns:repeat(2,minmax(0,1fr))}.search label{border-bottom:1px solid #e1e7f0}.search .q{grid-column:1/-1}.search .btn{grid-column:1/-1;border-radius:0 0 4px 4px;min-height:52px}}
 @media(max-width:600px){form .row{grid-template-columns:minmax(0,1fr)}.logo small{display:none}.dlg-b{padding:22px 20px 24px}}
 @media(prefers-reduced-motion:no-preference){.mark{animation:pulse 3.5s ease-in-out infinite}}
 @keyframes pulse{50%{opacity:.45}}
@@ -142,13 +147,14 @@ td{font-weight:400}
     <h1>땅의 가치를 읽는 중개,<br>즐거운부동산중개사무소</h1>
     <p class="lead">용도지역과 인허가 가능성까지 먼저 검토한 뒤 안내합니다. 성환읍 사무소에서 대표 공인중개사가 직접 상담해 드립니다.</p>
     <form class="search" id="search">
-      <label for="s-type">매물 종류<select id="s-type"><option value="">전체</option><option>토지</option><option>공장·창고</option><option>상가·카페</option><option>건물</option></select></label>
+      <label for="s-type">매물 종류<select id="s-type"><option value="">전체</option><option>토지</option><option>공장·창고</option><option>상가·사무실</option><option>주거·건물</option></select></label>
       <label for="s-deal">거래 형태<select id="s-deal"><option value="">전체</option><option>매매</option><option>임대</option></select></label>
-      <label for="s-area">지역<select id="s-area"><option value="">전체</option><option>천안</option><option>아산</option></select></label>
+      <label for="s-area">지역<select id="s-area"><option value="">전체</option><option>천안</option><option>아산</option><option value="기타">그 외 지역</option></select></label>
+      <label for="s-q" class="q">검색어<input id="s-q" type="search" placeholder="예: 왕림리, 공장부지"></label>
       <button class="btn" type="submit">검색</button>
     </form>
     <div class="stats">
-      <div><b>공장 · 토지</b>주력 분야</div>
+      <div><b id="st-n">97건</b>등록 매물</div><div><b>공장 · 토지</b>주력 분야</div>
       <div><b>천안 · 아산</b>충남 북부 전역</div>
       <div><b>인허가 검토</b>계약 전 사전 확인</div>
     </div>
@@ -162,7 +168,8 @@ td{font-weight:400}
       <div class="chips" id="chips"></div>
     </div>
     <div class="grid" id="grid"></div>
-    <p class="note">시안용 화면입니다. 이미지는 실제 매물 사진으로 교체되며, 세부 정보는 등록 전 확인 후 반영합니다.</p>
+    <div class="more-w"><button class="btn more" id="more" type="button">매물 더 보기</button></div>
+    <p class="note">매물 정보는 등록일 기준이며, 거래 완료 등으로 변동될 수 있습니다. 정확한 내용은 전화로 확인해 주세요.</p>
   </div>
 </section>
 
@@ -225,19 +232,8 @@ td{font-weight:400}
 
 <script>
 {
-const L=[
- {id:1,type:'상가·카페',deal:'매매',area:'천안',title:'북면 납안리 카페 윈드밀',addr:'천안시 동남구 북면 납안리',price:'18억',facts:'토지 1,571평 · 시설·영업권리 포함',kind:'cafe',seed:7,
-  rows:[['매물 종류','카페 (근린생활시설)'],['거래 형태','매매'],['토지 면적','1,571평'],['포함 사항','시설 및 영업권리 일체'],['입지','마론CC 인근'],['현황','현 소유주 운영 중'],['건물 정보','상담 시 안내']]},
- {id:2,type:'토지',deal:'매매',area:'천안',title:'북면 은지리 계곡변 토지',addr:'천안시 동남구 북면 은지리',price:'평당 150만원',facts:'계곡변 · 전원주택단지 인근',kind:'river',seed:19,
-  rows:[['매물 종류','토지'],['거래 형태','매매'],['가격','평당 150만원'],['입지','북면 계곡변, 주변 전원주택단지'],['면적','상담 시 안내']]},
- {id:3,type:'토지',deal:'매매',area:'아산',title:'음봉 원남리 토지 2,220평',addr:'아산시 음봉면 원남리',price:'12억 6,375만원',facts:'4필지 일괄 · 계획관리 포함',kind:'land',seed:31,
-  rows:[['매물 종류','토지 (답 · 전 · 임야)'],['거래 형태','매매 (4필지 일괄)'],['면적','합계 2,220평'],['용도지역','농림 200평 · 생산관리 961평 · 계획관리 1,059평'],['가격','농림·생산관리 평당 45만원, 계획관리 평당 70만원'],['입지','연암율금로14번길 접, 하나마이크론 맞은편']]},
- {id:4,type:'건물',deal:'매매',area:'아산',title:'모종동 다가구 원룸건물',addr:'아산시 모종동',price:'12억 3,000만원',facts:'15가구 · 수익형',kind:'bldg',seed:43,
-  rows:[['매물 종류','다가구주택 (원룸)'],['거래 형태','매매'],['가구 수','15가구'],['임대 현황','호실별 임대현황표 제공'],['건물 정보','상담 시 안내']]}
-];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function rng(seed){let s=seed*9301+49297;return()=>(s=s*16807%2147483647)/2147483647;}
-// cadastral parcels: jittered grid, one parcel marked
 function parcels(W,H,cols,rows,seed,stroke,sw,mark){
   const r=rng(seed),cw=W/(cols-2),ch=H/(rows-2),P=[];
   for(let i=0;i<=cols;i++){P[i]=[];for(let j=0;j<=rows;j++)P[i][j]=[(i-1)*cw+(r()-.5)*cw*.55+j*cw*.12,(j-1)*ch+(r()-.5)*ch*.5];}
@@ -247,41 +243,50 @@ function parcels(W,H,cols,rows,seed,stroke,sw,mark){
   if(mark){const[i,j]=mark,a=P[i][j],b=P[i+1][j],c=P[i+1][j+1],e=P[i][j+1];out+=`<path class="mark" d="M${a}L${b}L${c}L${e}Z" fill="#c9a45c" fill-opacity=".22" stroke="#c9a45c" stroke-width="${sw*2.2}"/>`;}
   return out;
 }
-// hero map
 document.getElementById('map').innerHTML=
  parcels(1600,760,22,12,5,'rgba(126,163,230,.18)',1,[16,5])+
  '<path d="M-20 600 C300 560 520 640 820 560 S1300 380 1640 420" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="26"/>'+
  '<path d="M-20 600 C300 560 520 640 820 560 S1300 380 1640 420" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.2" stroke-dasharray="10 10"/>'+
  '<path d="M1040 -20 C1060 200 1000 360 1120 520 S1240 700 1220 780" fill="none" stroke="rgba(126,163,230,.22)" stroke-width="10"/>'+
  '<rect width="1600" height="760" fill="url(#fade)"/><defs><linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#0d2247" stop-opacity=".95"/><stop offset=".55" stop-color="#0d2247" stop-opacity=".55"/><stop offset="1" stop-color="#0d2247" stop-opacity="0"/></linearGradient></defs>';
-// card drawings
-const ink='#1d4590';
+const ink='#1d4590',gold='#c9a45c';
 function pic(x){
-  const W=400,H=300;let g=parcels(W,H,7,6,x.seed,'rgba(29,69,144,.22)',1,null);
-  if(x.kind==='land'){g=parcels(W,H,7,6,x.seed,'rgba(29,69,144,.25)',1,[3,3])+'<path d="M-10 250 C120 230 260 260 410 220" stroke="#fff" stroke-width="14" fill="none"/>';}
-  if(x.kind==='river'){g+='<path d="M-10 80 C90 120 150 60 240 130 S360 200 410 170" stroke="#9cc0ea" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M150 170 L250 160 L270 240 L160 250Z" fill="#c9a45c" fill-opacity=".22" stroke="#c9a45c" stroke-width="2.2"/>';}
-  if(x.kind==='cafe'){g+=`<path d="M80 230 L320 230 L320 140 L200 90 L80 140Z" fill="#fff" stroke="${ink}" stroke-width="1.6"/><path d="M80 140 L200 90 L320 140" fill="none" stroke="${ink}" stroke-width="1.6"/><rect x="110" y="165" width="70" height="45" fill="none" stroke="${ink}" stroke-width="1.2"/><rect x="230" y="170" width="40" height="60" fill="none" stroke="${ink}" stroke-width="1.2"/><line x1="350" y1="230" x2="350" y2="110" stroke="${ink}" stroke-width="1.6"/><g transform="translate(350 110)" stroke="#c9a45c" stroke-width="2.2"><line x1="0" y1="0" x2="0" y2="-48"/><line x1="0" y1="0" x2="46" y2="10"/><line x1="0" y1="0" x2="-30" y2="36"/></g><line x1="40" y1="230" x2="380" y2="230" stroke="${ink}" stroke-width="1.6"/>`;}
-  if(x.kind==='bldg'){let w='';for(let r=0;r<5;r++)for(let c=0;c<3;c++)w+=`<rect x="${158+c*32}" y="${72+r*30}" width="20" height="16" fill="none" stroke="${ink}" stroke-width="1"/>`;g+=`<rect x="140" y="50" width="120" height="190" fill="#fff" stroke="${ink}" stroke-width="1.6"/><line x1="140" y1="62" x2="260" y2="62" stroke="#c9a45c" stroke-width="2.2"/>${w}<line x1="60" y1="240" x2="340" y2="240" stroke="${ink}" stroke-width="1.6"/>`;}
+  const W=400,H=300,r=rng(x.id*7+3);
+  let g=parcels(W,H,7,6,x.id*13+1,'rgba(29,69,144,.2)',1,x.cat==='토지'?[2+Math.floor(r()*3),2+Math.floor(r()*2)]:null);
+  if(x.cat==='토지'){g+=`<path d="M-10 ${240+r()*30} C120 ${220+r()*30} 260 ${250+r()*20} 410 ${210+r()*30}" stroke="#fff" stroke-width="14" fill="none"/>`;}
+  else if(x.cat==='공장·창고'){g+=`<path d="M70 235 L70 130 L130 100 L130 130 L190 100 L190 130 L250 100 L250 130 L330 130 L330 235Z" fill="#fff" stroke="${ink}" stroke-width="1.6"/><line x1="70" y1="142" x2="330" y2="142" stroke="${gold}" stroke-width="2.2"/><rect x="95" y="175" width="60" height="60" fill="none" stroke="${ink}" stroke-width="1.2"/><rect x="180" y="165" width="120" height="22" fill="none" stroke="${ink}" stroke-width="1"/><line x1="30" y1="235" x2="370" y2="235" stroke="${ink}" stroke-width="1.6"/>`;}
+  else if(x.cat==='상가·사무실'){let w='';for(let c=0;c<4;c++)w+=`<rect x="${112+c*46}" y="98" width="32" height="34" fill="none" stroke="${ink}" stroke-width="1"/>`;g+=`<rect x="100" y="60" width="200" height="175" fill="#fff" stroke="${ink}" stroke-width="1.6"/>${w}<path d="M100 150 L300 150 L290 168 L110 168Z" fill="${gold}" fill-opacity=".35" stroke="${gold}" stroke-width="1.6"/><rect x="118" y="182" width="70" height="53" fill="none" stroke="${ink}" stroke-width="1.2"/><rect x="210" y="182" width="70" height="53" fill="none" stroke="${ink}" stroke-width="1.2"/><line x1="40" y1="235" x2="360" y2="235" stroke="${ink}" stroke-width="1.6"/>`;}
+  else{let w='';for(let rr=0;rr<5;rr++)for(let c=0;c<3;c++)w+=`<rect x="${158+c*32}" y="${72+rr*30}" width="20" height="16" fill="none" stroke="${ink}" stroke-width="1"/>`;g+=`<rect x="140" y="50" width="120" height="190" fill="#fff" stroke="${ink}" stroke-width="1.6"/><line x1="140" y1="62" x2="260" y2="62" stroke="${gold}" stroke-width="2.2"/>${w}<line x1="60" y1="240" x2="340" y2="240" stroke="${ink}" stroke-width="1.6"/>`;}
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`;
 }
-const types=['전체','토지','공장·창고','상가·카페','건물'];
-const st={type:'',deal:'',area:''};
-const grid=document.getElementById('grid'),chips=document.getElementById('chips'),count=document.getElementById('count');
+const types=['전체','토지','공장·창고','상가·사무실','주거·건물'];
+const st={type:'',deal:'',area:'',q:''},PAGE=12;let shown=PAGE,L=[];
+const grid=document.getElementById('grid'),chips=document.getElementById('chips'),count=document.getElementById('count'),more=document.getElementById('more');
+function list(){
+  const q=st.q.trim().toLowerCase();
+  return L.filter(x=>(!st.type||x.cat===st.type)&&(!st.deal||x.deal===st.deal)&&(!st.area||x.region===st.area)&&(!q||(x.title+' '+x.addr+' '+x.kind+' '+x.desc).toLowerCase().includes(q)));
+}
 function render(){
   chips.innerHTML=types.map(t=>{const v=t==='전체'?'':t;return `<button class="chip" type="button" data-t="${v}" aria-pressed="${v===st.type}">${t}</button>`}).join('');
-  const r=L.filter(x=>(!st.type||x.type===st.type)&&(!st.deal||x.deal===st.deal)&&(!st.area||x.area===st.area));
-  count.textContent=`현재 ${r.length}건의 매물을 안내하고 있습니다`;
-  grid.innerHTML=r.length?r.map(x=>`<button class="card" type="button" data-id="${x.id}"><div class="thumb">${pic(x)}<span class="tag">${esc(x.deal)}</span></div><div class="body"><span class="type">${esc(x.type)}</span><h3>${esc(x.title)}</h3><div class="addr">${esc(x.addr)}</div><div class="facts">${esc(x.facts)}</div><div class="price">${esc(x.price)}</div></div></button>`).join(''):'<div class="empty">조건에 맞는 매물이 아직 없습니다. 찾으시는 매물을 말씀해 주시면 따로 알아봐 드립니다.</div>';
+  const r=list();
+  count.textContent=`조건에 맞는 매물 ${r.length}건 · 최근 등록순`;
+  grid.innerHTML=r.length?r.slice(0,shown).map(x=>`<button class="card" type="button" data-id="${x.id}"><div class="thumb">${pic(x)}<span class="tag">${esc(x.deal)}</span></div><div class="body"><span class="type">${esc(x.kind)}</span><h3>${esc(x.title)}</h3><div class="addr">${esc(x.addr)}</div><div class="facts">${esc(x.area)}</div><div class="price">${esc(x.price)}</div></div></button>`).join(''):'<div class="empty">조건에 맞는 매물이 아직 없습니다. 찾으시는 매물을 말씀해 주시면 따로 알아봐 드립니다.</div>';
+  more.style.display=r.length>shown?'':'none';
+  more.textContent=`매물 더 보기 (${Math.min(PAGE,r.length-shown)}건)`;
 }
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.type=b.dataset.t;document.getElementById('s-type').value=st.type;render();});
-document.getElementById('search').addEventListener('submit',e=>{e.preventDefault();st.type=document.getElementById('s-type').value;st.deal=document.getElementById('s-deal').value;st.area=document.getElementById('s-area').value;render();document.getElementById('listings').scrollIntoView();});
+function reset(){shown=PAGE;render();}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.type=b.dataset.t;document.getElementById('s-type').value=st.type;reset();});
+more.addEventListener('click',()=>{shown+=PAGE;render();});
+document.getElementById('search').addEventListener('submit',e=>{e.preventDefault();st.type=document.getElementById('s-type').value;st.deal=document.getElementById('s-deal').value;st.area=document.getElementById('s-area').value;st.q=document.getElementById('s-q').value;reset();document.getElementById('listings').scrollIntoView();});
 const dlg=document.getElementById('dlg'),din=document.getElementById('dlg-in');
 grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const x=L.find(v=>v.id==c.dataset.id);
-  din.innerHTML=`<div class="dlg-top"><div class="thumb">${pic(x)}<span class="tag">${esc(x.deal)}</span></div><button class="x" type="button" aria-label="닫기" id="xb">×</button></div><div class="dlg-b"><span class="type">${esc(x.type)}</span><h3>${esc(x.title)}</h3><div class="addr">${esc(x.addr)}</div><div class="cond"><span>${esc(x.deal)}가</span><b>${esc(x.price)}</b></div><table><tbody>${x.rows.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table><a class="btn" href="tel:01048990052">이 매물 문의하기 · 010-4899-0052</a></div>`;
-  dlg.showModal();document.getElementById('xb').onclick=()=>dlg.close();});
+  din.innerHTML=`<div class="dlg-top"><div class="thumb">${pic(x)}<span class="tag">${esc(x.deal)}</span></div><button class="x" type="button" aria-label="닫기" id="xb">×</button></div><div class="dlg-b"><span class="type">${esc(x.kind)}</span><h3>${esc(x.title)}</h3><div class="addr">${esc(x.addr)}</div><div class="cond"><span>${x.deal==='매매'?'매매가':'임대 조건'}</span><b>${esc(x.price)}</b></div><table><tbody>${x.rows.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table><div class="desc"><h4>상세 설명</h4>${esc(x.desc)}</div><a class="btn" href="tel:01048990052">이 매물 문의하기 · 010-4899-0052</a></div>`;
+  dlg.showModal();dlg.scrollTop=0;document.getElementById('xb').onclick=()=>dlg.close();});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('ok');ok.textContent=`${document.getElementById('f-name').value}님, 접수 화면 시안입니다. 실제 사이트에서는 이 내용이 메일이나 구글 시트로 바로 전달됩니다.`;ok.classList.add('show');});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('ok');ok.textContent=`${document.getElementById('f-name').value}님, 접수 기능은 준비 중입니다. 지금은 010-4899-0052로 전화나 문자 주시면 바로 접수해 드립니다.`;ok.classList.add('show');});
 render();
+fetch('listings.json').then(r=>r.json()).then(d=>{L=d.slice().reverse();document.getElementById('st-n').textContent=d.length+'건';render();}).catch(()=>{count.textContent='매물 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';});
+
 }
 </script>
 </body>
