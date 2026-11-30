@@ -84,6 +84,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ink='#1f5fd6',gold='#f5b400';
 function rng(seed){let s=seed*9301+49297;return()=>(s=s*16807%2147483647)/2147483647;}
 function thumb(x){
+  if(x.photo)return `<img src="${esc(x.photo)}" alt="${esc(x.title)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`;
   const r=rng(x.id%99991+3);let g='';
   if(x.cat==='토지')g=`<path d="M8 60 L40 48 L88 56 L88 76 L8 76Z" fill="#b6d98a"/><path d="M30 30 L62 26 L70 50 L36 54Z" fill="#ffc21a" fill-opacity=".35" stroke="${gold}" stroke-width="2"/>`;
   else if(x.cat==='공장·창고')g=`<path d="M14 66 L14 38 L30 30 L30 38 L46 30 L46 38 L62 30 L62 38 L82 38 L82 66Z" fill="#fff" stroke="${ink}" stroke-width="1.6"/><line x1="14" y1="42" x2="82" y2="42" stroke="${gold}" stroke-width="2"/>`;
@@ -120,7 +121,7 @@ $('f-reset').addEventListener('click',()=>{st.cat=st.deal=st.q='';$('f-cat').val
 $('show-all').addEventListener('click',()=>{focusIds=null;refresh();});
 function startMap(){
   map=new kakao.maps.Map($('map'),{center:new kakao.maps.LatLng(36.85,127.12),level:10});
-  map.addControl(new kakao.maps.ZoomControl(),kakao.maps.ControlPosition.RIGHT);
+  map.addControl(new kakao.maps.ZoomControl(),kakao.maps.ControlPosition.LEFT);
   clusterer=new kakao.maps.MarkerClusterer({map,averageCenter:true,minLevel:6,disableClickZoom:false,
     styles:[{width:'46px',height:'46px',background:'rgba(31,95,214,.92)',borderRadius:'50%',color:'#fff',textAlign:'center',fontWeight:'700',lineHeight:'46px',fontSize:'15px',border:'3px solid rgba(255,255,255,.85)',boxShadow:'0 4px 12px rgba(31,95,214,.35)'}]});
   const geo=new kakao.maps.services.Geocoder();
