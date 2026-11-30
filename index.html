@@ -197,7 +197,7 @@ td{font-weight:400}
       <label for="s-type">매물 종류<select id="s-type"><option value="">전체</option><option>토지</option><option>공장·창고</option><option>상가·사무실</option><option>주거·건물</option></select></label>
       <label for="s-deal">거래 형태<select id="s-deal"><option value="">전체</option><option>매매</option><option>임대</option></select></label>
       <label for="s-area">지역<select id="s-area"><option value="">전체</option><option>천안</option><option>아산</option><option value="기타">그 외 지역</option></select></label>
-      <label for="s-q" class="q">검색어<input id="s-q" type="search" placeholder="지역, 매물명, 매물번호"></label>
+      <label for="s-q" class="q">검색어<input id="s-q" type="search" placeholder="지역, 평수, 금액, 설명 등 무엇이든"></label>
       <button class="btn" type="submit">검색</button>
     </form>
     <div class="stats" hidden>
@@ -313,10 +313,11 @@ function pic(x){
 const types=['전체','토지','공장·창고','상가·사무실','주거·건물'];
 const st={type:'',deal:'',area:'',q:''},PAGE=12;let shown=PAGE,L=[];
 const grid=document.getElementById('grid'),chips=document.getElementById('chips'),count=document.getElementById('count'),more=document.getElementById('more');
+const norm=t=>String(t).toLowerCase().replace(/[,\s]/g,'');
+function hay(x){return x._h||(x._h=norm([x.no,'매물번호'+x.no,x.title,x.addr,x.kind,x.cat,x.deal,x.status||'',x.price,x.area,x.desc,...x.rows.map(r=>r[0]+r[1])].join(' ')));}
 function list(){
-  const q=st.q.trim().toLowerCase();
-  const nm=q.replace(/^(?:no\.?|매물번호)\s*/,'').match(/^\d{3,7}$/);if(nm)return L.filter(x=>String(x.no).endsWith(nm[0])||String(x.no)===nm[0]);
-  return L.filter(x=>(!st.type||x.cat===st.type)&&(!st.deal||x.deal===st.deal)&&(!st.area||x.region===st.area)&&(!q||(x.title+' '+x.addr+' '+x.kind+' '+x.desc).toLowerCase().includes(q)));
+  const terms=st.q.trim().toLowerCase().replace(/^(?:no\.?|매물번호)\s*/,'').split(/\s+/).map(norm).filter(Boolean);
+  return L.filter(x=>(!st.type||x.cat===st.type)&&(!st.deal||x.deal===st.deal)&&(!st.area||x.region===st.area)&&terms.every(t=>hay(x).includes(t)));
 }
 function render(){
   chips.innerHTML=types.map(t=>{const v=t==='전체'?'':t;return `<button class="chip" type="button" data-t="${v}" aria-pressed="${v===st.type}">${t}</button>`}).join('');

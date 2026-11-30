@@ -65,7 +65,7 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0}
 <div class="bar">
   <select id="f-cat" aria-label="매물 종류"><option value="">매물 종류 전체</option><option>토지</option><option>공장·창고</option><option>상가·사무실</option><option>주거·건물</option></select>
   <select id="f-deal" aria-label="거래 형태"><option value="">거래 형태 전체</option><option>매매</option><option>임대</option></select>
-  <input id="f-q" type="search" placeholder="지역명, 매물명 검색 (예: 왕림리)" aria-label="검색어">
+  <input id="f-q" type="search" placeholder="지역, 평수, 금액, 설명 등 무엇이든 (예: 왕림리 540평)" aria-label="검색어">
   <button id="f-reset" type="button">초기화</button>
   <span class="count" id="count">지도 내 매물 0개</span>
 </div>
@@ -94,7 +94,9 @@ function thumb(x){
 const $=id=>document.getElementById(id);
 let L=[],map,clusterer,markers=[],coords={},focusIds=null;
 const st={cat:'',deal:'',q:''};
-function match(x){const q=st.q.trim().toLowerCase();return(!st.cat||x.cat===st.cat)&&(!st.deal||x.deal===st.deal)&&(!q||(x.title+' '+x.addr+' '+x.kind+' '+x.id).toLowerCase().includes(q));}
+const norm=t=>String(t).toLowerCase().replace(/[,\s]/g,'');
+function hay(x){return x._h||(x._h=norm([x.no,x.title,x.addr,x.kind,x.cat,x.deal,x.price,x.area,x.desc,...x.rows.map(r=>r[0]+r[1])].join(' ')));}
+function match(x){const terms=st.q.trim().toLowerCase().split(/\s+/).map(norm).filter(Boolean);return(!st.cat||x.cat===st.cat)&&(!st.deal||x.deal===st.deal)&&terms.every(t=>hay(x).includes(t));}
 function short(a){return a.replace(/^천안시 |^아산시 /,m=>m).replace('충청남도 ','');}
 function renderList(items){
   $('list').innerHTML=items.length?items.map(x=>`<a class="item" href="listing/${x.id}/" data-id="${x.id}"><div class="th">${thumb(x)}</div><div><div class="loc"><span class="no">${x.no}</span>${esc(short(x.addr))}</div><div class="ttl">${esc(x.title)}</div><div class="meta">${esc(x.kind)}${x.area?' · '+esc(x.area):''}</div><div class="pr"><i class="${x.deal==='매매'?'s':''}">${esc(x.deal)}</i>${esc(x.price)}</div></div></a>`).join(''):'<div class="empty">이 지역에는 조건에 맞는 매물이 없어요.<br>지도를 움직이거나 확대·축소해 보세요.</div>';
