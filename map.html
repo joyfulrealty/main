@@ -144,7 +144,7 @@ function place(){
   refresh();
 }
 fetch('listings.json').then(r=>r.json()).then(d=>{
-  d.forEach((x,i)=>x.no=i+1);L=d.slice().reverse();
+  L=d.slice().reverse();
   const q=new URLSearchParams(location.search).get('cat');if(q){st.cat=q;$('f-cat').value=q;}
   renderList(L.filter(match));$('count').textContent=`매물 ${L.filter(match).length}개`;
   if(window.kakao&&kakao.maps)kakao.maps.load(startMap);else msg('지도를 불러오지 못했어요. 아래 목록에서 매물을 확인해 주세요.');
