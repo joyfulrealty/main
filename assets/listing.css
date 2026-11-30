@@ -133,6 +133,30 @@ h1{font:700 clamp(22px,2.6vw,30px)/1.3 "Noto Sans KR",sans-serif;margin:4px 0 6p
 @media(max-width:860px){.dtop{grid-template-columns:minmax(0,1fr)}.ov th{width:auto}.ov,.ov tbody,.ov tr{display:block}.ov tr{display:grid;grid-template-columns:auto minmax(0,1fr)}.ov th:empty,.ov td:empty{display:none}}
 @media print{.doc{border:0;padding:0}.gthumbs{display:none}}
 
+.bdgs{display:inline-flex;gap:6px;margin-right:8px;vertical-align:middle}
+.bdg{display:inline-block;background:#0a9d58;color:#fff;font-weight:700;font-size:14px;border-radius:8px;padding:6px 12px}
+.bdg.hot{background:#f04438}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:18px}
+.kb{background:var(--tint);border-radius:12px;padding:16px 18px}
+.kb small{display:block;font-size:14px;color:var(--soft)}
+.kb b{display:block;font:800 clamp(24px,2.4vw,32px)/1.2 "Noto Sans KR",sans-serif;margin:6px 0 4px;word-break:keep-all}
+.kb span{font-size:14px;color:var(--soft)}
+.kb.ac{background:var(--ac);color:#fff}.kb.ac small,.kb.ac span{color:rgba(255,255,255,.9)}
+.kb.warn span{color:#e0590a;font-weight:700}
+.p2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 28px}
+.p2 b{display:block;color:var(--acink);font-size:16px}
+.p2 p{margin:2px 0 0;font-size:15px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.steps li{background:var(--tint);border-top:4px solid var(--ac);border-radius:8px;padding:12px 14px}
+.steps li.last{background:var(--ac);color:#fff}
+.steps em{display:block;font-style:normal;font-weight:800;font-size:16px}
+.steps b{display:block;font-size:15.5px;margin-top:4px}
+.steps span{font-size:13.5px;opacity:.85}
+.fund{width:100%;border-collapse:collapse;font-size:15px;border-top:2px solid var(--ac)}
+.fund td{padding:11px 14px;border-bottom:1px solid var(--line)}
+.fund td:last-child{text-align:right;white-space:nowrap}
+.fund tr.tot td{background:var(--tint);font-weight:800;border-top:2px solid var(--ac);border-bottom:2px solid var(--ac)}
+.fund tr.tot td:last-child{color:var(--acink);font-size:17px}
 /* 오른쪽 */
 .rside{position:sticky;top:76px;display:grid;gap:14px}
 .rcard{padding:18px}
