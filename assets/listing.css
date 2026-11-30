@@ -131,6 +131,7 @@ h1{font:700 clamp(22px,2.6vw,30px)/1.3 "Noto Sans KR",sans-serif;margin:4px 0 6p
 .dfoot b{font-size:17px}.dfoot span{color:var(--soft);font-size:13.5px}
 .dfoot a{font:800 22px "Noto Sans KR",sans-serif;text-decoration:none;white-space:nowrap}
 @media(max-width:860px){.dtop{grid-template-columns:minmax(0,1fr)}.ov th{width:auto}.ov,.ov tbody,.ov tr{display:block}.ov tr{display:grid;grid-template-columns:auto minmax(0,1fr)}.ov th:empty,.ov td:empty{display:none}}
+.stags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.stags a{display:inline-block;background:var(--acbg);color:var(--acink);font-size:14px;text-decoration:none;border-radius:999px;padding:6px 13px;transition:background .2s,color .2s}.stags a:hover{background:var(--ac);color:#fff}
 @media print{.doc{border:0;padding:0}.gthumbs{display:none}}
 
 .bdgs{display:inline-flex;gap:6px;margin-right:8px;vertical-align:middle}

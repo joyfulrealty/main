@@ -319,7 +319,7 @@ const types=['전체','토지','공장·창고','상가·사무실','주거·건
 const st={type:'',deal:'',area:'',q:''},PAGE=12;let shown=PAGE,L=[];
 const grid=document.getElementById('grid'),chips=document.getElementById('chips'),count=document.getElementById('count'),more=document.getElementById('more');
 const norm=t=>String(t).toLowerCase().replace(/[,\s]/g,'');
-function hay(x){return x._h||(x._h=norm([x.no,'매물번호'+x.no,x.title,x.addr,x.kind,x.cat,x.deal,x.status||'',x.price,x.area,x.desc,...x.rows.map(r=>r[0]+r[1])].join(' ')));}
+function hay(x){return x._h||(x._h=norm([x.no,'매물번호'+x.no,x.title,x.addr,x.kind,x.cat,x.deal,x.status||'',x.price,x.area,x.desc,...(x.tags||[]),...x.rows.map(r=>r[0]+r[1])].join(' ')));}
 function list(){
   const terms=st.q.trim().toLowerCase().replace(/^(?:no\.?|매물번호)\s*/,'').split(/\s+/).map(norm).filter(Boolean);
   return L.filter(x=>(!st.type||x.cat===st.type)&&(!st.deal||x.deal===st.deal)&&(!st.area||x.region===st.area)&&terms.every(t=>hay(x).includes(t)));
