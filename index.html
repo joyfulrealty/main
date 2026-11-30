@@ -264,7 +264,7 @@ td{font-weight:400}
 <footer class="band" style="padding-block:32px">
   <div class="wrap">
     <div><b>즐거운부동산중개사무소</b> · 대표 공인중개사 지혜원 · 등록번호 44133-2025-00115<br>충남 천안시 서북구 성환읍 왕지1길 237, 103호 · 010-4899-0052</div>
-    <div>© 2026 즐거운부동산중개사무소</div>
+    <div><a href="privacy.html" style="color:inherit">개인정보처리방침</a> · © 2026 즐거운부동산중개사무소</div>
   </div>
 </footer>
 
@@ -322,6 +322,14 @@ const nv=document.querySelector('nav');const onS=()=>nv.classList.toggle('solid'
 render();
 fetch('listings.json').then(r=>r.json()).then(d=>{L=d.slice().reverse();document.getElementById('st-n').textContent=d.length+'건';render();}).catch(()=>{count.textContent='매물 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';});
 
+}
+</script>
+<script type="text/javascript" src="https://wcs.pstatic.net/wcslog.js"></script>
+<script type="text/javascript">
+if(!wcs_add) var wcs_add = {};
+wcs_add["wa"] = "3102995cab62a4";
+if(window.wcs) {
+wcs_do();
 }
 </script>
 </body>
