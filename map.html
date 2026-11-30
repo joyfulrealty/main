@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지도로 매물 보기 | 즐거운부동산중개사무소</title>
+<meta name="description" content="천안·아산 공장, 토지, 상가, 건물 매물을 지도에서 한눈에 확인하세요. 즐거운부동산중개사무소">
+<link rel="canonical" href="https://joyfulrealty.kr/map.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  working tool — calm, exact, bright
+   IDEA   a broker's wall map with pins, list on the side
+   PICTURE the live Kakao map itself, full height
+   COLOUR white, fresh blue #1f5fd6, sunny yellow #ffc21a for 매매 / green for 임대
+   TYPE   Noto Serif KR for the logo, Noto Sans KR everywhere else
+   LAYOUT top bar + filter row; map left, list right (380px); phone: map on top, list below */
+:root{color-scheme:light;--ink:#13233f;--soft:#5a6680;--line:#e1e7f0;--tint:#f3f6fb;--blue:#1f5fd6;--sun:#ffc21a;--rent:#18a058}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:#fff;color:var(--ink);font:400 15px/1.55 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+a{color:inherit}
+header{display:flex;align-items:center;gap:20px;padding:12px max(2vw,16px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font:700 18px "Noto Serif KR",serif;text-decoration:none}
+.nav{display:flex;gap:18px;margin-left:auto;font-size:14px;flex-wrap:wrap}
+.nav a{text-decoration:none;color:#33415c}.nav a:hover{color:var(--blue)}
+.tel{background:var(--blue);color:#fff;text-decoration:none;padding:6px 12px;font-weight:500;white-space:nowrap;font-size:14px}
+.bar{display:flex;gap:8px;align-items:center;padding:10px max(2vw,16px);border-bottom:1px solid var(--line);flex-wrap:wrap;background:var(--tint)}
+.bar select,.bar input{font:400 14px "Noto Sans KR",sans-serif;padding:8px 10px;border:1px solid #cfd8e6;border-radius:6px;background:#fff;color:var(--ink);min-height:38px}
+.bar input{width:220px}
+.bar button{font:500 14px "Noto Sans KR",sans-serif;border:1px solid #cfd8e6;background:#fff;border-radius:6px;padding:8px 12px;cursor:pointer;min-height:38px;color:var(--ink)}
+.bar .count{margin-left:auto;background:var(--blue);color:#fff;border-radius:6px;padding:8px 12px;font-weight:500;font-size:14px;white-space:nowrap}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0}
+#map{width:100%;height:100%;min-height:360px;background:#e9eef6}
+.side{border-left:1px solid var(--line);overflow-y:auto;background:#fff}
+.side h2{font:500 14px "Noto Sans KR",sans-serif;color:var(--soft);margin:0;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1;display:flex;justify-content:space-between;gap:8px}
+.side h2 button{border:0;background:none;color:var(--blue);font:500 13px "Noto Sans KR",sans-serif;cursor:pointer;padding:0}
+.item{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);text-decoration:none}
+.item:hover,.item.on{background:#f5f9ff}
+.th{width:96px;height:76px;background:var(--tint);border-radius:6px;overflow:hidden;position:relative}
+.th svg{width:100%;height:100%;display:block}
+.no{display:inline-block;font-size:12px;color:var(--soft);border:1px solid var(--line);padding:0 6px;border-radius:4px;margin-right:6px}
+.loc{font-size:13px;color:var(--soft)}
+.ttl{font-weight:500;margin:2px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:13px;color:var(--soft)}
+.pr{margin-top:4px;font-weight:700;white-space:nowrap}
+.pr i{font-style:normal;font-size:12px;font-weight:500;padding:1px 6px;border-radius:3px;margin-right:6px;color:#fff;background:var(--rent)}
+.pr i.s{background:#f0a500}
+.empty{padding:40px 16px;text-align:center;color:var(--soft)}
+.note{font-size:12px;color:var(--soft);padding:12px 16px}
+.msg{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.08);z-index:5;display:none}
+.mapwrap{position:relative;min-height:0}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:55vh auto}.side{border-left:0;border-top:1px solid var(--line);overflow:visible}.nav{display:none}.bar input{width:100%;flex:1 1 100%}.bar .count{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="./">즐거운부동산중개사무소</a>
+  <nav class="nav"><a href="./#listings">매물 목록</a><a href="map.html" style="color:var(--blue);font-weight:500">지도로 보기</a><a href="./#submit">매물 접수</a><a href="./#office">오시는 길</a></nav>
+  <a class="tel" href="tel:01048990052">010-4899-0052</a>
+</header>
+<div class="bar">
+  <select id="f-cat" aria-label="매물 종류"><option value="">매물 종류 전체</option><option>토지</option><option>공장·창고</option><option>상가·사무실</option><option>주거·건물</option></select>
+  <select id="f-deal" aria-label="거래 형태"><option value="">거래 형태 전체</option><option>매매</option><option>임대</option></select>
+  <input id="f-q" type="search" placeholder="지역명, 매물명 검색 (예: 왕림리)" aria-label="검색어">
+  <button id="f-reset" type="button">초기화</button>
+  <span class="count" id="count">지도 내 매물 0개</span>
+</div>
+<main>
+  <div class="mapwrap"><div id="map" role="application" aria-label="매물 지도"></div><div class="msg" id="msg"></div></div>
+  <aside class="side">
+    <h2><span id="side-t">지도에 보이는 매물</span><button id="show-all" type="button" hidden>전체 보기</button></h2>
+    <div id="list"></div>
+    <p class="note">지도 위치는 매물이 있는 리·동의 대략적인 위치예요. 정확한 위치는 상담 시 안내해 드립니다.</p>
+  </aside>
+</main>
+<script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=887c4a27453d7d38b78a1b5c5089d17d&libraries=services,clusterer&autoload=false"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ink='#1f5fd6',gold='#f5b400';
+function rng(seed){let s=seed*9301+49297;return()=>(s=s*16807%2147483647)/2147483647;}
+function thumb(x){
+  const r=rng(x.id%99991+3);let g='';
+  if(x.cat==='토지')g=`<path d="M8 60 L40 48 L88 56 L88 76 L8 76Z" fill="#b6d98a"/><path d="M30 30 L62 26 L70 50 L36 54Z" fill="#ffc21a" fill-opacity=".35" stroke="${gold}" stroke-width="2"/>`;
+  else if(x.cat==='공장·창고')g=`<path d="M14 66 L14 38 L30 30 L30 38 L46 30 L46 38 L62 30 L62 38 L82 38 L82 66Z" fill="#fff" stroke="${ink}" stroke-width="1.6"/><line x1="14" y1="42" x2="82" y2="42" stroke="${gold}" stroke-width="2"/>`;
+  else if(x.cat==='상가·사무실')g=`<rect x="22" y="22" width="52" height="46" fill="#fff" stroke="${ink}" stroke-width="1.6"/><path d="M22 44 L74 44 L70 50 L26 50Z" fill="#ffc21a" fill-opacity=".5"/>`;
+  else g=`<rect x="34" y="14" width="28" height="54" fill="#fff" stroke="${ink}" stroke-width="1.6"/><line x1="34" y1="20" x2="62" y2="20" stroke="${gold}" stroke-width="2"/>`;
+  return `<svg viewBox="0 0 96 76" aria-hidden="true">${g}</svg>`;
+}
+const $=id=>document.getElementById(id);
+let L=[],map,clusterer,markers=[],coords={},focusIds=null;
+const st={cat:'',deal:'',q:''};
+function match(x){const q=st.q.trim().toLowerCase();return(!st.cat||x.cat===st.cat)&&(!st.deal||x.deal===st.deal)&&(!q||(x.title+' '+x.addr+' '+x.kind+' '+x.id).toLowerCase().includes(q));}
+function short(a){return a.replace(/^천안시 |^아산시 /,m=>m).replace('충청남도 ','');}
+function renderList(items){
+  $('list').innerHTML=items.length?items.map(x=>`<a class="item" href="listing/${x.id}/" data-id="${x.id}"><div class="th">${thumb(x)}</div><div><div class="loc"><span class="no">No.${x.no}</span>${esc(short(x.addr))}</div><div class="ttl">${esc(x.title)}</div><div class="meta">${esc(x.kind)}${x.area?' · '+esc(x.area):''}</div><div class="pr"><i class="${x.deal==='매매'?'s':''}">${esc(x.deal)}</i>${esc(x.price)}</div></div></a>`).join(''):'<div class="empty">이 지역에는 조건에 맞는 매물이 없어요.<br>지도를 움직이거나 확대·축소해 보세요.</div>';
+}
+function refresh(){
+  const pool=L.filter(match);
+  if(!map){renderList(pool);$('count').textContent=`매물 ${pool.length}개`;return;}
+  const b=map.getBounds();
+  const vis=markers.filter(m=>match(m.x));
+  clusterer.clear();clusterer.addMarkers(vis.map(m=>m.mk));
+  let inView=vis.filter(m=>b.contain(m.mk.getPosition())).map(m=>m.x);
+  if(focusIds){inView=pool.filter(x=>focusIds.has(x.id));$('side-t').textContent=`선택한 지역 매물 ${inView.length}개`;$('show-all').hidden=false;}
+  else{$('side-t').textContent='지도에 보이는 매물';$('show-all').hidden=true;}
+  renderList(inView);
+  $('count').textContent=`지도 내 매물 ${vis.filter(m=>b.contain(m.mk.getPosition())).length}개`;
+}
+function msg(t){const m=$('msg');m.textContent=t;m.style.display=t?'block':'none';}
+['f-cat','f-deal'].forEach(id=>$(id).addEventListener('change',e=>{st[id==='f-cat'?'cat':'deal']=e.target.value;focusIds=null;refresh();}));
+$('f-q').addEventListener('input',e=>{st.q=e.target.value;focusIds=null;refresh();});
+$('f-reset').addEventListener('click',()=>{st.cat=st.deal=st.q='';$('f-cat').value=$('f-deal').value=$('f-q').value='';focusIds=null;refresh();});
+$('show-all').addEventListener('click',()=>{focusIds=null;refresh();});
+function startMap(){
+  map=new kakao.maps.Map($('map'),{center:new kakao.maps.LatLng(36.85,127.12),level:10});
+  map.addControl(new kakao.maps.ZoomControl(),kakao.maps.ControlPosition.RIGHT);
+  clusterer=new kakao.maps.MarkerClusterer({map,averageCenter:true,minLevel:6,disableClickZoom:false,
+    styles:[{width:'46px',height:'46px',background:'rgba(31,95,214,.92)',borderRadius:'50%',color:'#fff',textAlign:'center',fontWeight:'700',lineHeight:'46px',fontSize:'15px',border:'3px solid rgba(255,255,255,.85)',boxShadow:'0 4px 12px rgba(31,95,214,.35)'}]});
+  const geo=new kakao.maps.services.Geocoder();
+  const addrs=[...new Set(L.map(x=>x.addr))];let done=0;
+  msg('매물 위치를 불러오는 중이에요…');
+  addrs.forEach(a=>geo.addressSearch(a,(res,status)=>{
+    if(status===kakao.maps.services.Status.OK&&res[0])coords[a]=[+res[0].y,+res[0].x];
+    if(++done===addrs.length)place();
+  }));
+}
+function place(){
+  msg('');
+  L.forEach(x=>{
+    const c=coords[x.addr];if(!c)return;
+    const r=rng(x.id%99991+7);const p=new kakao.maps.LatLng(c[0]+(r()-.5)*.004,c[1]+(r()-.5)*.005);
+    const mk=new kakao.maps.Marker({position:p,title:x.title});
+    kakao.maps.event.addListener(mk,'click',()=>{const same=L.filter(y=>y.addr===x.addr).map(y=>y.id);focusIds=new Set(same);refresh();const el=document.querySelector(`.item[data-id="${x.id}"]`);if(el){el.classList.add('on');el.scrollIntoView({block:'nearest'});}});
+    markers.push({x,mk});
+  });
+  const pts=markers.map(m=>m.mk.getPosition());
+  if(pts.length){const bd=new kakao.maps.LatLngBounds();pts.forEach(p=>bd.extend(p));map.setBounds(bd);}
+  kakao.maps.event.addListener(map,'idle',()=>{focusIds=null;refresh();});
+  refresh();
+}
+fetch('listings.json').then(r=>r.json()).then(d=>{
+  d.forEach((x,i)=>x.no=i+1);L=d.slice().reverse();
+  const q=new URLSearchParams(location.search).get('cat');if(q){st.cat=q;$('f-cat').value=q;}
+  renderList(L.filter(match));$('count').textContent=`매물 ${L.filter(match).length}개`;
+  if(window.kakao&&kakao.maps)kakao.maps.load(startMap);else msg('지도를 불러오지 못했어요. 아래 목록에서 매물을 확인해 주세요.');
+}).catch(()=>msg('매물 목록을 불러오지 못했어요. 새로고침해 주세요.'));
+}
+</script>
+<script type="text/javascript" src="https://wcs.pstatic.net/wcslog.js"></script>
+<script type="text/javascript">
+if(!wcs_add) var wcs_add = {};
+wcs_add["wa"] = "3102995cab62a4";
+if(window.wcs) {
+wcs_do();
+}
+</script>
+</body>
+</html>

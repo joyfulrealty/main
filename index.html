@@ -135,6 +135,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer b{color:#13233f}
 .plink{display:block;text-align:center;margin-top:14px;font-size:14px;color:var(--soft)}
 .all{margin-top:56px;border-top:1px solid var(--line);padding-top:20px}.all summary{cursor:pointer;font-weight:500;padding:8px 0}.all ul{columns:2 320px;padding-left:18px;font-size:14px;color:var(--soft)}.all li{break-inside:avoid;margin-bottom:6px}.all a{text-decoration:none}.all a:hover{text-decoration:underline}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:-8px 0 36px}
+.tile{position:relative;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,#fff 40%,#eef4ff);padding:16px 16px 54px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);min-height:118px;overflow:hidden;transition:border-color .2s,transform .2s;text-decoration:none;display:block}
+.tile:hover{border-color:#1f5fd6;transform:translateY(-2px)}
+.tile[aria-pressed=true]{border-color:#1f5fd6;box-shadow:0 0 0 2px rgba(31,95,214,.18)}
+.tile small{display:block;font-size:11px;letter-spacing:.04em;color:#8a96ad}
+.tile b{display:block;font:500 20px "Noto Serif KR",serif;margin-top:2px}
+.tile .n{position:absolute;top:12px;right:12px;background:#1f5fd6;color:#fff;font-size:13px;font-weight:500;border-radius:999px;padding:1px 9px}
+.tile svg{position:absolute;right:10px;bottom:8px;width:64px;height:44px}
+.tile.map{background:linear-gradient(160deg,#1f5fd6,#174bb0);color:#fff;border-color:#1f5fd6}
+.tile.map small{color:rgba(255,255,255,.75)}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .more-w{text-align:center;margin-top:44px}.more{background:none;color:var(--ink);border:1px solid var(--line);padding:14px 40px}.more:hover{background:var(--tint)}
 .desc{white-space:pre-line;font-size:15px;line-height:1.85;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
 .desc h4{margin:0 0 8px;font:500 16px "Noto Serif KR",serif}
@@ -167,7 +179,7 @@ td{font-weight:400}
 <nav>
   <div class="wrap">
     <a class="logo" href="#top"><span>즐거운부동산중개사무소</span></a>
-    <div class="menu"><a href="#listings">매물</a><a href="#why">소개</a><a href="#submit">매물 접수</a><a href="#office">오시는 길</a></div>
+    <div class="menu"><a href="#listings">매물</a><a href="map.html">지도로 보기</a><a href="#why">소개</a><a href="#submit">매물 접수</a><a href="#office">오시는 길</a></div>
     <a class="tel" href="tel:01048990052">010-4899-0052</a>
   </div>
 </nav>
@@ -199,6 +211,7 @@ td{font-weight:400}
       <div><p class="kick">지금 소개하는 매물</p><h2>추천 매물</h2><p id="count"></p></div>
       <div class="chips" id="chips"></div>
     </div>
+    <div class="tiles" id="tiles"></div>
     <div class="grid" id="grid"></div>
     <div class="more-w"><button class="btn more" id="more" type="button">매물 더 보기</button></div>
     <!-- all -->
@@ -310,7 +323,7 @@ function render(){
   more.textContent=`매물 더 보기 (${Math.min(PAGE,r.length-shown)}건)`;
 }
 function reset(){shown=PAGE;render();}
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.type=b.dataset.t;document.getElementById('s-type').value=st.type;reset();});
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.type=b.dataset.t;document.getElementById('s-type').value=st.type;if(L.length)tiles();reset();});
 more.addEventListener('click',()=>{shown+=PAGE;render();});
 document.getElementById('search').addEventListener('submit',e=>{e.preventDefault();st.type=document.getElementById('s-type').value;st.deal=document.getElementById('s-deal').value;st.area=document.getElementById('s-area').value;st.q=document.getElementById('s-q').value;reset();document.getElementById('listings').scrollIntoView();});
 const dlg=document.getElementById('dlg'),din=document.getElementById('dlg-in');
@@ -321,7 +334,10 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('ok');ok.textContent=`${document.getElementById('f-name').value}님, 접수 기능은 준비 중입니다. 지금은 010-4899-0052로 전화나 문자 주시면 바로 접수해 드립니다.`;ok.classList.add('show');});
 const nv=document.querySelector('nav');const onS=()=>nv.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
 render();
-fetch('listings.json').then(r=>r.json()).then(d=>{L=d.slice().reverse();document.getElementById('st-n').textContent=d.length+'건';render();}).catch(()=>{count.textContent='매물 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';});
+const TI={'토지':['LAND','<path d="M2 34 L20 26 L62 30 L62 42 L2 42Z" fill="#b6d98a"/><path d="M22 10 L44 8 L48 24 L26 27Z" fill="#ffc21a" fill-opacity=".4" stroke="#f5b400" stroke-width="2"/>'],'공장·창고':['FACTORY','<path d="M4 40 L4 18 L16 12 L16 18 L28 12 L28 18 L40 12 L40 18 L60 18 L60 40Z" fill="#fff" stroke="#1f5fd6" stroke-width="1.6"/><line x1="4" y1="22" x2="60" y2="22" stroke="#f5b400" stroke-width="2"/>'],'상가·사무실':['STORE','<rect x="14" y="6" width="36" height="34" fill="#fff" stroke="#1f5fd6" stroke-width="1.6"/><path d="M14 22 L50 22 L47 27 L17 27Z" fill="#ffc21a" fill-opacity=".55"/>'],'주거·건물':['BUILDING','<rect x="22" y="2" width="22" height="40" fill="#fff" stroke="#1f5fd6" stroke-width="1.6"/><line x1="22" y1="7" x2="44" y2="7" stroke="#f5b400" stroke-width="2"/>']};
+function tiles(){const t=document.getElementById('tiles');t.innerHTML=Object.keys(TI).map(k=>`<button class="tile" type="button" data-t="${k}" aria-pressed="${st.type===k}"><small>${TI[k][0]}</small><b>${k}</b><span class="n">${L.filter(x=>x.cat===k).length}</span><svg viewBox="0 0 64 44" aria-hidden="true">${TI[k][1]}</svg></button>`).join('')+`<a class="tile map" href="map.html"><small>MAP</small><b>지도로 보기</b><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M6 8 L22 4 L42 10 L58 6 L58 38 L42 42 L22 36 L6 40Z" fill="rgba(255,255,255,.15)" stroke="#fff" stroke-width="1.4"/><circle cx="36" cy="20" r="6" fill="#ffc21a"/></svg></a>`;}
+document.getElementById('tiles').addEventListener('click',e=>{const b=e.target.closest('button.tile');if(!b)return;st.type=st.type===b.dataset.t?'':b.dataset.t;document.getElementById('s-type').value=st.type;tiles();reset();});
+fetch('listings.json').then(r=>r.json()).then(d=>{L=d.slice().reverse();tiles();document.getElementById('st-n').textContent=d.length+'건';render();}).catch(()=>{count.textContent='매물 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';});
 
 }
 </script>
