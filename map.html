@@ -97,7 +97,7 @@ const st={cat:'',deal:'',q:''};
 function match(x){const q=st.q.trim().toLowerCase();return(!st.cat||x.cat===st.cat)&&(!st.deal||x.deal===st.deal)&&(!q||(x.title+' '+x.addr+' '+x.kind+' '+x.id).toLowerCase().includes(q));}
 function short(a){return a.replace(/^천안시 |^아산시 /,m=>m).replace('충청남도 ','');}
 function renderList(items){
-  $('list').innerHTML=items.length?items.map(x=>`<a class="item" href="listing/${x.id}/" data-id="${x.id}"><div class="th">${thumb(x)}</div><div><div class="loc"><span class="no">No.${x.no}</span>${esc(short(x.addr))}</div><div class="ttl">${esc(x.title)}</div><div class="meta">${esc(x.kind)}${x.area?' · '+esc(x.area):''}</div><div class="pr"><i class="${x.deal==='매매'?'s':''}">${esc(x.deal)}</i>${esc(x.price)}</div></div></a>`).join(''):'<div class="empty">이 지역에는 조건에 맞는 매물이 없어요.<br>지도를 움직이거나 확대·축소해 보세요.</div>';
+  $('list').innerHTML=items.length?items.map(x=>`<a class="item" href="listing/${x.id}/" data-id="${x.id}"><div class="th">${thumb(x)}</div><div><div class="loc"><span class="no">${x.no}</span>${esc(short(x.addr))}</div><div class="ttl">${esc(x.title)}</div><div class="meta">${esc(x.kind)}${x.area?' · '+esc(x.area):''}</div><div class="pr"><i class="${x.deal==='매매'?'s':''}">${esc(x.deal)}</i>${esc(x.price)}</div></div></a>`).join(''):'<div class="empty">이 지역에는 조건에 맞는 매물이 없어요.<br>지도를 움직이거나 확대·축소해 보세요.</div>';
 }
 function refresh(){
   const pool=L.filter(match);
