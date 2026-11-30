@@ -89,6 +89,10 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);outline:none}
 .thumb{aspect-ratio:4/3;background:var(--tint);position:relative;overflow:hidden}
 .thumb svg{width:100%;height:100%;display:block;transition:transform .5s}
 .card:hover .thumb svg{transform:scale(1.04)}
+.k-land{--kc:#0a9d58;--kbg:#e7f8ef;--ksh:rgba(10,157,88,.18)}.k-fac{--kc:#1d63e0;--kbg:#e9f1ff;--ksh:rgba(29,99,224,.18)}.k-shop{--kc:#ea6a0c;--kbg:#fff1e5;--ksh:rgba(234,106,12,.18)}.k-home{--kc:#7c4ce0;--kbg:#f2ecff;--ksh:rgba(124,76,224,.18)}
+.card .thumb{border-bottom:3px solid var(--kc,#1f5fd6)}.card .tag{background:var(--kc,var(--navy))}.card .type{color:var(--kc,#1f5fd6)}.card:hover h3{color:var(--kc,inherit)}.card .price{border-top-color:var(--kbg,var(--line))}
+.tile[class*=k-]{background:linear-gradient(160deg,#fff 40%,var(--kbg))}.tile[class*=k-]:hover{border-color:var(--kc)}.tile[class*=k-][aria-pressed=true]{border-color:var(--kc);box-shadow:0 0 0 2px var(--ksh)}.tile[class*=k-] .n{background:var(--kc)}.tile[class*=k-] svg [stroke="#1f5fd6"]{stroke:var(--kc)}
+
 .tag{position:absolute;top:14px;left:14px;background:var(--navy);color:#fff;font-size:13px;font-weight:400;padding:3px 10px}
 .card .body{padding:18px 2px 0;display:flex;flex-direction:column;gap:4px}
 .type{font-size:13px;color:#1f5fd6;font-weight:500}
@@ -301,6 +305,7 @@ function parcels(W,H,cols,rows,seed,stroke,sw,mark){
   return out;
 }
 const ink='#1f5fd6',gold='#f5b400';
+const KC={'토지':'k-land','공장·창고':'k-fac','상가·사무실':'k-shop','주거·건물':'k-home'};
 function pic(x){
   const sd=x.id%99991,W=400,H=300,r=rng(sd+3);
   let g=parcels(W,H,7,6,sd+1,'rgba(29,69,144,.2)',1,x.cat==='토지'?[2+Math.floor(r()*3),2+Math.floor(r()*2)]:null);
@@ -323,7 +328,7 @@ function render(){
   chips.innerHTML=types.map(t=>{const v=t==='전체'?'':t;return `<button class="chip" type="button" data-t="${v}" aria-pressed="${v===st.type}">${t}</button>`}).join('');
   const r=list();
   count.textContent=`조건에 맞는 매물 ${r.length}건 · 최근 등록순`;
-  grid.innerHTML=r.length?r.slice(0,shown).map(x=>`<a class="card" href="listing/${x.id}/" data-id="${x.id}"><div class="thumb">${x.photo?`<img src="${esc(x.photo)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`:pic(x)}<span class="tag"${x.status?' style="background:#8a94a6"':''}>${esc(x.status||x.deal)}</span></div><div class="body"><span class="type">${esc(x.kind)} · ${esc(x.no)}</span><h3>${esc(x.title)}</h3><div class="addr">${esc(x.addr)}</div><div class="facts">${esc(x.area)}</div><div class="price">${esc(x.price)}</div></div></a>`).join(''):'<div class="empty">조건에 맞는 매물이 아직 없습니다. 찾으시는 매물을 말씀해 주시면 따로 알아봐 드립니다.</div>';
+  grid.innerHTML=r.length?r.slice(0,shown).map(x=>`<a class="card ${KC[x.cat]||''}" href="listing/${x.id}/" data-id="${x.id}"><div class="thumb">${x.photo?`<img src="${esc(x.photo)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`:pic(x)}<span class="tag"${x.status?' style="background:#8a94a6"':''}>${esc(x.status||x.deal)}</span></div><div class="body"><span class="type">${esc(x.kind)} · ${esc(x.no)}</span><h3>${esc(x.title)}</h3><div class="addr">${esc(x.addr)}</div><div class="facts">${esc(x.area)}</div><div class="price">${esc(x.price)}</div></div></a>`).join(''):'<div class="empty">조건에 맞는 매물이 아직 없습니다. 찾으시는 매물을 말씀해 주시면 따로 알아봐 드립니다.</div>';
   more.style.display=r.length>shown?'':'none';
   more.textContent=`매물 더 보기 (${Math.min(PAGE,r.length-shown)}건)`;
 }
@@ -337,7 +342,7 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();co
 const nv=document.querySelector('nav');const onS=()=>nv.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
 render();
 const TI={'토지':['LAND','<path d="M2 34 L20 26 L62 30 L62 42 L2 42Z" fill="#b6d98a"/><path d="M22 10 L44 8 L48 24 L26 27Z" fill="#ffc21a" fill-opacity=".4" stroke="#f5b400" stroke-width="2"/>'],'공장·창고':['FACTORY','<path d="M4 40 L4 18 L16 12 L16 18 L28 12 L28 18 L40 12 L40 18 L60 18 L60 40Z" fill="#fff" stroke="#1f5fd6" stroke-width="1.6"/><line x1="4" y1="22" x2="60" y2="22" stroke="#f5b400" stroke-width="2"/>'],'상가·사무실':['STORE','<rect x="14" y="6" width="36" height="34" fill="#fff" stroke="#1f5fd6" stroke-width="1.6"/><path d="M14 22 L50 22 L47 27 L17 27Z" fill="#ffc21a" fill-opacity=".55"/>'],'주거·건물':['BUILDING','<rect x="22" y="2" width="22" height="40" fill="#fff" stroke="#1f5fd6" stroke-width="1.6"/><line x1="22" y1="7" x2="44" y2="7" stroke="#f5b400" stroke-width="2"/>']};
-function tiles(){const t=document.getElementById('tiles');t.innerHTML=Object.keys(TI).map(k=>`<button class="tile" type="button" data-t="${k}" aria-pressed="${st.type===k}"><small>${TI[k][0]}</small><b>${k}</b><span class="n">${L.filter(x=>x.cat===k).length}</span><svg viewBox="0 0 64 44" aria-hidden="true">${TI[k][1]}</svg></button>`).join('')+`<a class="tile map" href="map.html"><small>MAP</small><b>지도로 보기</b><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M6 8 L22 4 L42 10 L58 6 L58 38 L42 42 L22 36 L6 40Z" fill="rgba(255,255,255,.15)" stroke="#fff" stroke-width="1.4"/><circle cx="36" cy="20" r="6" fill="#ffc21a"/></svg></a>`;}
+function tiles(){const t=document.getElementById('tiles');t.innerHTML=Object.keys(TI).map(k=>`<button class="tile ${KC[k]||''}" type="button" data-t="${k}" aria-pressed="${st.type===k}"><small>${TI[k][0]}</small><b>${k}</b><span class="n">${L.filter(x=>x.cat===k).length}</span><svg viewBox="0 0 64 44" aria-hidden="true">${TI[k][1]}</svg></button>`).join('')+`<a class="tile map" href="map.html"><small>MAP</small><b>지도로 보기</b><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M6 8 L22 4 L42 10 L58 6 L58 38 L42 42 L22 36 L6 40Z" fill="rgba(255,255,255,.15)" stroke="#fff" stroke-width="1.4"/><circle cx="36" cy="20" r="6" fill="#ffc21a"/></svg></a>`;}
 document.getElementById('tiles').addEventListener('click',e=>{const b=e.target.closest('button.tile');if(!b)return;st.type=st.type===b.dataset.t?'':b.dataset.t;document.getElementById('s-type').value=st.type;tiles();reset();});
 fetch('listings.json').then(r=>r.json()).then(d=>{L=d.slice().reverse();{const u=new URLSearchParams(location.search);const c=u.get('cat'),dl=u.get('deal'),rg=u.get('region'),q=u.get('q');if(c){st.type=c;document.getElementById('s-type').value=c;}if(dl){st.deal=dl;document.getElementById('s-deal').value=dl;}if(rg){st.area=rg;document.getElementById('s-area').value=rg;}if(q){st.q=q;document.getElementById('s-q').value=q;}}tiles();document.getElementById('st-n').textContent=d.length+'건';render();}).catch(()=>{count.textContent='매물 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';});
 
