@@ -15,7 +15,7 @@
   - web.public 이 false 이거나 보관된 물건 -> 홈페이지에서 내림 (내용은 tools/hidden_listings.json 에 보관)
   - 다시 공개로 바꾸면 보관해 둔 내용으로 되살림
   - web.title / web.price 가 바뀌면 홈페이지 제목·가격에 반영
-  - 진행상황이 '완료' -> 홈페이지에 '거래완료' 표시
+  - 진행상황이 '완료' -> 홈페이지에서 내림 (계약 후 광고를 지체 없이 내리지 않으면 부당 표시·광고)
   - 관리대장의 지번·문의자·메모는 읽지도 쓰지도 않는다
 """
 import json, os, re, sys
@@ -59,7 +59,8 @@ def main():
         no = w.get('no')
         if not no:
             continue
-        show = bool(w.get('public')) and not it.get('archived')
+        done = it.get('status') == '완료'
+        show = bool(w.get('public')) and not it.get('archived') and not done
         x = by_no.get(no) or hid_no.get(no)
         if x is None:
             if show: report['내용없음'].append(no)   # 관리대장에만 있는 새 매물: 내용을 따로 만들어야 함
@@ -72,11 +73,8 @@ def main():
             x['title'] = w['title']; report['제목'].append(no)
         if w.get('price') and w['price'] != x['price']:
             apply_price(x, w['price']); report['가격'].append(no)
-        done = it.get('status') == '완료'
-        if done and x.get('status') != '거래완료':
-            x['status'] = '거래완료'; report['거래완료'].append(no)
-        if not done and x.get('status') == '거래완료':
-            x.pop('status')
+        if done: report['거래완료'].append(no)
+        x.pop('status', None)
 
     L.sort(key=lambda x: x['id'])
     json.dump(L, open(LISTINGS, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
