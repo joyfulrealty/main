@@ -82,7 +82,7 @@ def py_of(x):
 BODY_CLASS = {'토지': 'c-land', '공장·창고': 'c-fac', '상가·사무실': 'c-shop', '주거·건물': 'c-home'}
 
 def row(x, key):
-    return next((r[1] for r in x.get('rows', []) if r[0] == key), None)
+    return next((r[1] for r in x.get('rows', []) if r[0] == key and str(r[1]).strip()), None)
 
 # ---------- 검색 태그 ----------
 TAG_KW = {'토지': '토지', '공장·창고': '공장'}
@@ -226,7 +226,7 @@ def cond_box(x):
             f'        {chips}\n        <a class="ccall" href="tel:01048990052">상담 {TEL}</a>\n      </div>')
 
 def overview(x):
-    rs = [r for r in x.get('rows', []) if r[0] not in ('거래 형태', '등록일')]
+    rs = [r for r in x.get('rows', []) if r[0] not in ('거래 형태', '등록일') and str(r[1]).strip()]
     trs = []
     for i in range(0, len(rs), 2):
         a = rs[i]; b = rs[i + 1] if i + 1 < len(rs) else ['', '']
