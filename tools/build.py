@@ -415,7 +415,7 @@ def page(x, L):
                f'<meta name="keywords" content="{E(",".join(tags))}">\n'
                f'<meta name="description" content="{E(desc)}">\n'
                f'<link rel="canonical" href="{url}">\n'
-               '<meta property="og:type" content="article">\n<meta property="og:site_name" content="즐거운부동산중개사무소">\n'
+               '<meta property="og:type" content="article">\n<meta property="og:site_name" content="천안 아산 공장 토지 전문 즐거운부동산">\n'
                f'<meta property="og:title" content="{E(seo)}">\n<meta property="og:description" content="{E(desc)}">\n'
                f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{img}">\n'
                f'<meta property="og:image:alt" content="{E(img_alt)}">\n')
