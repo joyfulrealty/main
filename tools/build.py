@@ -245,6 +245,15 @@ def p2_html(x):
     if not p: return ''
     return '<h2 class="sh">투자 포인트</h2><div class="p2">' + ''.join(f'<div><b>{E(a, False)}</b><p>{E(b, False)}</p></div>' for a, b in p) + '</div>'
 
+def geo_attr(x):
+    g = x.get('geo')
+    return f' data-lat="{g[0]}" data-lng="{g[1]}"' if g else ''
+
+def map_note(x):
+    if x.get('geo'):
+        return '표시된 곳이 매물 위치예요. 지번과 현장 안내는 상담 시 알려 드립니다.'
+    return f'지도는 {E(x["addr"], False)} 일대의 대략적인 위치예요. 정확한 위치는 상담 시 안내해 드립니다.'
+
 def steps_html(x):
     st = x.get('steps')
     if not st: return ''
@@ -430,7 +439,7 @@ def page(x, L):
                '    <div class="dfoot"><div><b>즐거운부동산중개사무소</b> · 대표공인중개사 지혜원<br><span>천안시 서북구 성환읍 왕지1길 237, 103호 · 등록번호 44133-2025-00115</span></div><a href="tel:01048990052">☎ 010-4899-0052</a></div>\n'
                '  </article>\n'
                f'  <nav class="tabs">{tabs}</nav>\n  {comp}\n  {cost}\n'
-               f'  <section class="card" id="loc"><h3>위치</h3><div id="kmap" data-addr="{E(x["addr"])}"></div><p class="mapnote">지도는 {E(x["addr"], False)} 일대의 대략적인 위치예요. 정확한 위치는 상담 시 안내해 드립니다.</p></section>\n'
+               f'  <section class="card" id="loc"><h3>위치</h3><div id="kmap" data-addr="{E(x["addr"])}"{geo_attr(x)}></div><p class="mapnote">{map_note(x)}</p></section>\n'
                f'  {others_html(x, L)}\n</main>\n')
     out.append('<aside class="rside">\n  <div class="box rcard">\n'
                f'    <div class="tags" style="margin:0"><span class="tag {deal_cls}">{x["deal"]}</span><span class="tag">{x["cat"]}</span><span class="tag g">{no}</span></div>\n'

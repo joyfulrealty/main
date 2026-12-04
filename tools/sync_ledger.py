@@ -31,7 +31,7 @@ HIDDEN = os.path.join(ROOT, 'tools', 'hidden_listings.json')
 # 홈페이지에 내보내도 되는 항목만
 PUBLIC_KEYS = {'id', 'no', 'cat', 'kind', 'deal', 'title', 'addr', 'region', 'price', 'pnum', 'dep', 'rent', 'area',
                'land_py', 'date', 'rows', 'desc', 'photo', 'badges', 'keys', 'points2', 'steps', 'fund', 'notes', 'floors',
-               'chips', 'pt', 'tags'}
+               'chips', 'pt', 'tags', 'geo'}
 KIND_CAT = {'토지/임야': '토지', '공장/창고': '공장·창고', '상가건물': '상가·사무실', '상가점포': '상가·사무실', '사무실': '상가·사무실',
             '단독/다가구': '주거·건물', '빌라/연립/다세대': '주거·건물', '아파트': '주거·건물', '아파트분양권': '주거·건물', '오피스텔/도시형': '주거·건물'}
 DERIVED = ('chips', 'pt', 'tags')

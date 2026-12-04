@@ -125,7 +125,7 @@ function startMap(){
   clusterer=new kakao.maps.MarkerClusterer({map,averageCenter:true,minLevel:6,disableClickZoom:false,
     styles:[{width:'46px',height:'46px',background:'rgba(31,95,214,.92)',borderRadius:'50%',color:'#fff',textAlign:'center',fontWeight:'700',lineHeight:'46px',fontSize:'15px',border:'3px solid rgba(255,255,255,.85)',boxShadow:'0 4px 12px rgba(31,95,214,.35)'}]});
   const geo=new kakao.maps.services.Geocoder();
-  const addrs=[...new Set(L.map(x=>x.addr))];let done=0;
+  const addrs=[...new Set(L.filter(x=>!x.geo).map(x=>x.addr))];if(!addrs.length){place();}let done=0;
   msg('매물 위치를 불러오는 중이에요…');
   addrs.forEach(a=>geo.addressSearch(a,(res,status)=>{
     if(status===kakao.maps.services.Status.OK&&res[0])coords[a]=[+res[0].y,+res[0].x];
@@ -135,8 +135,8 @@ function startMap(){
 function place(){
   msg('');
   L.forEach(x=>{
-    const c=coords[x.addr];if(!c)return;
-    const r=rng(x.id%99991+7);const p=new kakao.maps.LatLng(c[0]+(r()-.5)*.004,c[1]+(r()-.5)*.005);
+    const c=x.geo||coords[x.addr];if(!c)return;
+    const r=rng(x.id%99991+7);const p=x.geo?new kakao.maps.LatLng(x.geo[0],x.geo[1]):new kakao.maps.LatLng(c[0]+(r()-.5)*.004,c[1]+(r()-.5)*.005);
     const mk=new kakao.maps.Marker({position:p,title:x.title});
     kakao.maps.event.addListener(mk,'click',()=>{const same=L.filter(y=>y.addr===x.addr).map(y=>y.id);focusIds=new Set(same);refresh();const el=document.querySelector(`.item[data-id="${x.id}"]`);if(el){el.classList.add('on');el.scrollIntoView({block:'nearest'});}});
     markers.push({x,mk});

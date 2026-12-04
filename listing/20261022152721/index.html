@@ -118,10 +118,13 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){tabs
 const gi=$('gimg');if(gi){const ts=[...document.querySelectorAll('.gt')];const cnt=document.querySelector('.gcount');ts.forEach((b,i)=>b.onclick=()=>{gi.src=b.dataset.src;ts.forEach(t=>t.classList.toggle('on',t===b));if(cnt)cnt.textContent=(i+1)+' / '+ts.length;});}
 const km=$('kmap');
 const sdk=document.createElement('script');sdk.src='https://dapi.kakao.com/v2/maps/sdk.js?appkey=887c4a27453d7d38b78a1b5c5089d17d&libraries=services&autoload=false';
-sdk.onload=()=>kakao.maps.load(()=>{const g=new kakao.maps.services.Geocoder();g.addressSearch(km.dataset.addr,(r,s)=>{if(s!==kakao.maps.services.Status.OK||!r[0]){km.style.display='none';return;}
-  const p=new kakao.maps.LatLng(+r[0].y,+r[0].x);const m=new kakao.maps.Map(km,{center:p,level:6});
-  new kakao.maps.Circle({map:m,center:p,radius:450,strokeWeight:2,strokeColor:getComputedStyle(document.body).getPropertyValue('--ac').trim()||'#1d63e0',strokeOpacity:.9,fillColor:getComputedStyle(document.body).getPropertyValue('--ac').trim()||'#1d63e0',fillOpacity:.15});
-  m.addControl(new kakao.maps.ZoomControl(),kakao.maps.ControlPosition.RIGHT);});});
+sdk.onload=()=>kakao.maps.load(()=>{const ac=getComputedStyle(document.body).getPropertyValue('--ac').trim()||'#1d63e0';
+  const draw=(y,x,exact)=>{const p=new kakao.maps.LatLng(y,x);const m=new kakao.maps.Map(km,{center:p,level:exact?4:6});
+    if(exact)new kakao.maps.Marker({map:m,position:p});
+    else new kakao.maps.Circle({map:m,center:p,radius:450,strokeWeight:2,strokeColor:ac,strokeOpacity:.9,fillColor:ac,fillOpacity:.15});
+    m.addControl(new kakao.maps.ZoomControl(),kakao.maps.ControlPosition.RIGHT);};
+  if(km.dataset.lat){draw(+km.dataset.lat,+km.dataset.lng,true);return;}
+  const g=new kakao.maps.services.Geocoder();g.addressSearch(km.dataset.addr,(r,s)=>{if(s!==kakao.maps.services.Status.OK||!r[0]){km.style.display='none';return;}draw(+r[0].y,+r[0].x,false);});});
 sdk.onerror=()=>{km.style.display='none';};
 document.head.appendChild(sdk);
 }
