@@ -361,7 +361,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const g=id=>document.getElementById(id);const ok=g('ok'),b=g('f-btn');if(b.disabled)return;
   const f=new URLSearchParams({no:'매물접수',title:g('f-type').value+' '+g('f-deal').value+' · '+g('f-addr').value,name:g('f-name').value,tel:g('f-tel').value,msg:g('f-memo').value,website:g('f-hp').value,device:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'휴대폰':'컴퓨터',url:location.href});
   b.disabled=true;b.textContent='보내는 중…';
-  fetch('https://script.google.com/macros/s/AKfycbw8E-2GZjnte5NfxmlFaP512qm9ApPCxLTezPznOpsu3o-JyFDq6zGiAnA8R1kNEZTr_A/exec',{method:'POST',mode:'no-cors',body:f}).then(()=>{ok.textContent=g('f-name').value+'님, 매물 접수가 완료됐어요. 확인 후 하루 안에 연락드릴게요.';g('f').reset();})
+  fetch('https://script.google.com/macros/s/AKfycbw8E-2GZjnte5NfxmlFaP512qm9ApPCxLTezPznOpsu3o-JyFDq6zGiAnA8R1kNEZTr_A/exec',{method:'POST',body:f}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;ok.textContent=g('f-name').value+'님, 매물 접수가 완료됐어요. 확인 후 하루 안에 연락드릴게요.';g('f').reset();})
   .catch(()=>{ok.textContent='전송에 실패했어요. 010-4899-0052로 전화나 문자 주시면 바로 접수해 드릴게요.';})
   .finally(()=>{ok.classList.add('show');b.disabled=false;b.textContent='매물 접수하기';});});
 const nv=document.querySelector('nav');const onS=()=>nv.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();

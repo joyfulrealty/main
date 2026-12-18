@@ -12,7 +12,7 @@ $('ask').addEventListener('submit',e=>{e.preventDefault();const b=$('a-btn');if(
   const no=(document.body.innerText.match(/매물번호\s*(\d{7})/)||[])[1]||'';
   const f=new URLSearchParams({no:no,title:T,name:$('a-name').value,tel:$('a-tel').value,msg:$('a-msg').value,website:$('a-hp').value,device:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'휴대폰':'컴퓨터',url:location.href});
   b.disabled=true;b.textContent='보내는 중…';
-  fetch(FORM_URL,{method:'POST',mode:'no-cors',body:f}).then(()=>{const n=$('a-name').value;$('ask').reset();
+  fetch(FORM_URL,{method:'POST',body:f}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;const n=$('a-name').value;$('ask').reset();
     alertBox(n+'님, 상담 신청이 접수됐어요. 확인 후 빠르게 연락드릴게요.',8000);})
   .catch(()=>alertBox('전송에 실패했어요. 010-4899-0052로 전화 주시면 바로 상담해 드려요.',8000))
   .finally(()=>{b.disabled=false;b.textContent='상담 신청하기';});});
