@@ -100,9 +100,10 @@
   <div class="box form"><h3>상담 신청</h3><form id="ask">
     <input id="a-name" placeholder="이름" required autocomplete="name">
     <input id="a-tel" type="tel" placeholder="연락처" required autocomplete="tel">
+    <input id="a-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
     <textarea id="a-msg" placeholder="문의 내용 (예: 현장 방문 희망 날짜)"></textarea>
     <label><input type="checkbox" id="a-ok" required> 개인정보 수집·이용 동의 <a href="../../privacy.html">내용 보기</a></label>
-    <button type="submit">문자로 상담 신청하기</button>
+    <button type="submit" id="a-btn">상담 신청하기</button>
     <div class="ok" id="a-done"></div>
   </form></div>
 </aside>
@@ -117,10 +118,16 @@ $('b-print').onclick=()=>window.print();
 const copy=()=>navigator.clipboard.writeText(location.href).then(()=>alertBox('링크를 복사했어요.'),()=>alertBox(location.href));
 $('b-link').onclick=copy;
 $('b-share').onclick=()=>{if(navigator.share)navigator.share({title:T,url:location.href}).catch(()=>{});else copy();};
-function alertBox(t){const d=$('a-done');d.textContent=t;d.style.display='block';setTimeout(()=>d.style.display='none',2500);}
-$('ask').addEventListener('submit',e=>{e.preventDefault();const body=T+' 상담 신청\n이름: '+$('a-name').value+'\n연락처: '+$('a-tel').value+($('a-msg').value?'\n내용: '+$('a-msg').value:'');
-  location.href='sms:01048990052?body='+encodeURIComponent(body);
-  alertBox('문자 앱이 열리면 전송을 눌러 주세요. 컴퓨터에서는 010-4899-0052로 전화 주시면 바로 상담해 드려요.');});
+function alertBox(t,ms){const d=$('a-done');d.textContent=t;d.style.display='block';clearTimeout(alertBox.t);alertBox.t=setTimeout(()=>d.style.display='none',ms||2500);}
+const FORM_URL='https://script.google.com/macros/s/AKfycbw8E-2GZjnte5NfxmlFaP512qm9ApPCxLTezPznOpsu3o-JyFDq6zGiAnA8R1kNEZTr_A/exec';
+$('ask').addEventListener('submit',e=>{e.preventDefault();const b=$('a-btn');if(b.disabled)return;
+  const no=(document.body.innerText.match(/매물번호\s*(\d{7})/)||[])[1]||'';
+  const f=new URLSearchParams({no:no,title:T,name:$('a-name').value,tel:$('a-tel').value,msg:$('a-msg').value,website:$('a-hp').value,device:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'휴대폰':'컴퓨터',url:location.href});
+  b.disabled=true;b.textContent='보내는 중…';
+  fetch(FORM_URL,{method:'POST',mode:'no-cors',body:f}).then(()=>{const n=$('a-name').value;$('ask').reset();
+    alertBox(n+'님, 상담 신청이 접수됐어요. 확인 후 빠르게 연락드릴게요.',8000);})
+  .catch(()=>alertBox('전송에 실패했어요. 010-4899-0052로 전화 주시면 바로 상담해 드려요.',8000))
+  .finally(()=>{b.disabled=false;b.textContent='상담 신청하기';});});
 const tabs=[...document.querySelectorAll('.tabs a')];
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}}),{rootMargin:'-40% 0px -55% 0px'});
 ['compare','cost','loc','others'].forEach(id=>{const el=$(id);if(el)io.observe(el);});

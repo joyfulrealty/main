@@ -278,10 +278,11 @@ nav:not(.solid){color:#1f1e1b;text-shadow:none}nav:not(.solid) .menu a{color:#3d
           <label for="f-type">매물 종류<select id="f-type"><option>토지</option><option>공장·창고</option><option>상가·카페</option><option>건물</option><option>주택·아파트</option></select></label>
           <label for="f-deal">거래 형태<select id="f-deal"><option>매매</option><option>임대</option></select></label>
         </div>
+        <input id="f-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <label for="f-addr">소재지<input id="f-addr" required placeholder="지번 또는 대략적인 위치"></label>
         <label for="f-memo">희망 가격 · 면적 · 기타<textarea id="f-memo"></textarea></label>
         <label class="agree" for="f-ok"><input type="checkbox" id="f-ok" required><span>개인정보 수집·이용에 동의합니다 (필수)<small>수집 항목: 성함, 연락처, 매물 정보 · 목적: 매물 접수 및 상담 연락 · 보관: 상담 종료 후 1년 내 파기</small></span></label>
-        <button class="btn" type="submit" style="margin-top:8px;width:100%">매물 접수하기</button>
+        <button class="btn" type="submit" id="f-btn" style="margin-top:8px;width:100%">매물 접수하기</button>
         <div class="ok" id="ok" role="status"></div>
       </form>
     </div>
@@ -357,7 +358,12 @@ more.addEventListener('click',()=>{shown+=PAGE;render();});
 document.getElementById('search').addEventListener('submit',e=>{e.preventDefault();st.type=document.getElementById('s-type').value;st.deal=document.getElementById('s-deal').value;st.area=document.getElementById('s-area').value;st.q=document.getElementById('s-q').value;reset();document.getElementById('listings').scrollIntoView();});
 const dlg=document.getElementById('dlg'),din=document.getElementById('dlg-in');
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('ok');ok.textContent=`${document.getElementById('f-name').value}님, 접수 기능은 준비 중입니다. 지금은 010-4899-0052로 전화나 문자 주시면 바로 접수해 드립니다.`;ok.classList.add('show');});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const g=id=>document.getElementById(id);const ok=g('ok'),b=g('f-btn');if(b.disabled)return;
+  const f=new URLSearchParams({no:'매물접수',title:g('f-type').value+' '+g('f-deal').value+' · '+g('f-addr').value,name:g('f-name').value,tel:g('f-tel').value,msg:g('f-memo').value,website:g('f-hp').value,device:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'휴대폰':'컴퓨터',url:location.href});
+  b.disabled=true;b.textContent='보내는 중…';
+  fetch('https://script.google.com/macros/s/AKfycbw8E-2GZjnte5NfxmlFaP512qm9ApPCxLTezPznOpsu3o-JyFDq6zGiAnA8R1kNEZTr_A/exec',{method:'POST',mode:'no-cors',body:f}).then(()=>{ok.textContent=g('f-name').value+'님, 매물 접수가 완료됐어요. 확인 후 하루 안에 연락드릴게요.';g('f').reset();})
+  .catch(()=>{ok.textContent='전송에 실패했어요. 010-4899-0052로 전화나 문자 주시면 바로 접수해 드릴게요.';})
+  .finally(()=>{ok.classList.add('show');b.disabled=false;b.textContent='매물 접수하기';});});
 const nv=document.querySelector('nav');const onS=()=>nv.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
 render();
 const TI={'토지':['LAND','<path d="M2 34 L20 26 L62 30 L62 42 L2 42Z" fill="#b6d98a"/><path d="M22 10 L44 8 L48 24 L26 27Z" fill="#ffc21a" fill-opacity=".4" stroke="#f5b400" stroke-width="2"/>'],'공장·창고':['FACTORY','<path d="M4 40 L4 18 L16 12 L16 18 L28 12 L28 18 L40 12 L40 18 L60 18 L60 40Z" fill="#fff" stroke="#1f5fd6" stroke-width="1.6"/><line x1="4" y1="22" x2="60" y2="22" stroke="#f5b400" stroke-width="2"/>'],'상가·사무실':['STORE','<rect x="14" y="6" width="36" height="34" fill="#fff" stroke="#1f5fd6" stroke-width="1.6"/><path d="M14 22 L50 22 L47 27 L17 27Z" fill="#ffc21a" fill-opacity=".55"/>'],'주거·건물':['BUILDING','<rect x="22" y="2" width="22" height="40" fill="#fff" stroke="#1f5fd6" stroke-width="1.6"/><line x1="22" y1="7" x2="44" y2="7" stroke="#f5b400" stroke-width="2"/>']};
