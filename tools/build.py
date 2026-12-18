@@ -106,6 +106,10 @@ def make_tags(x):
     city = re.sub(r'[시군]$', '', city0)
     loc = short_loc(eup) if eup else (dong or '')
     k = TAG_KW.get(x['cat']) or TAG_KIND.get(x['kind'], x['kind'].split('/')[0])
+    if x['kind'] == '단독/다가구':   # 단독주택이면 태그도 '단독주택'
+        txt0 = x['title'] + ' ' + x.get('desc', '')
+        if '단독주택' in txt0 and not re.search(r'원룸|다가구', txt0):
+            k = '단독주택'
     d = x['deal']
     add(f'{city}{k}{d}')
     if loc: add(f'{loc}{k}{d}')
@@ -137,6 +141,10 @@ def seo_bits(x):
     city = re.sub(r'[시군]$', '', city0)
     loc = eup or dong or ''   # 제목은 '직산읍'처럼 읍·면을 줄이지 않고 그대로 표기 (태그에는 '직산'·'직산읍' 둘 다 남음)
     k = SEO_KW.get(x['cat']) or SEO_KIND.get(x['kind'], x['kind'].split('/')[0])
+    if x['kind'] == '단독/다가구':   # 단독주택이면 '원룸건물' 대신 '단독주택'
+        txt = x['title'] + ' ' + x.get('desc', '')
+        if '단독주택' in txt and not re.search(r'원룸|다가구', txt):
+            k = '단독주택'
     d = x['deal']
     if d == '매매' and len(x['price']) <= 12:
         pr = x['price']
