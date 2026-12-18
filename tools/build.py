@@ -135,7 +135,7 @@ SEO_KIND = {'상가건물': '상가건물', '상가점포': '상가', '사무실
 def seo_bits(x):
     toks, city0, gu, eup, dong, ri = addr_parts(x['addr'])
     city = re.sub(r'[시군]$', '', city0)
-    loc = short_loc(eup) if eup else (dong or '')
+    loc = eup or dong or ''   # 제목은 '직산읍'처럼 읍·면을 줄이지 않고 그대로 표기 (태그에는 '직산'·'직산읍' 둘 다 남음)
     k = SEO_KW.get(x['cat']) or SEO_KIND.get(x['kind'], x['kind'].split('/')[0])
     d = x['deal']
     if d == '매매' and len(x['price']) <= 12:
