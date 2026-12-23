@@ -380,6 +380,30 @@ def cost_html(x):
             '<p class="fine">· 농지(전·답)는 취득세율이 다르고(약 3.4%), 건물이 있는 경우 건물분 부가가치세가 따로 붙을 수 있어요.<br>'
             '· 국민주택채권 할인 비용, 법무사 보수 등 등기 비용은 별도예요. 모든 금액은 추정치이며 세금은 세무사 확인 사항입니다. 계약 시점에 다시 계산해 드려요.</p></section>')
 
+# ---------- 토지 정보·주변 시설 (공공자료 조회 결과, 지번·원 단위 공시지가는 넣지 않음) ----------
+def land_html(x):
+    d = x.get('land')
+    if not d: return ''
+    cells = ''.join(f'<div><span>{E(a, False)}</span><b>{E(b, False)}</b></div>' for a, b in d['rows'])
+    top = ''
+    if d.get('price'):
+        top = (f'<div class="lp"><small>개별공시지가 ({E(d["year"], False)}년)</small><b>평당 약 {int(d["price"]):,}만원</b>'
+               '<span>세금 계산 등에 쓰는 기준 가격으로, 실제 거래 가격과는 다릅니다.</span></div>')
+    ys = d.get('years') or []
+    if len(ys) > 1:
+        hi = max(v for _, v in ys)
+        top += '<div class="ly">' + ''.join(f'<div><b>{int(v)}</b><i style="height:{v / hi * 90:.0f}px"></i><span>{y}</span></div>' for y, v in ys) + '</div><p class="fine">연도별 개별공시지가 (만원/평)</p>'
+    zones = ''.join(f'<li>{E(z, False)}</li>' for z in d.get('zones', []))
+    zones = f'<h4>지역·지구</h4><ul class="lz">{zones}</ul>' if zones else ''
+    return (f'<section class="card" id="land"><h3>토지 정보</h3>{top}<div class="info">{cells}</div>{zones}'
+            f'<p class="fine">· 자료: 국토교통부 공공자료 ({E(d["asof"], False)} 조회). 인허가와 계약 전에는 토지이용계획확인서와 토지대장으로 다시 확인해 드립니다.</p></section>')
+
+def near_html(x):
+    ns = x.get('near')
+    if not ns: return ''
+    items = ''.join(f'<div><small>{E(a, False)}</small><b>{E(b, False)}</b><span>{E(c, False)}</span></div>' for a, b, c in ns)
+    return f'<h4 class="nh">주변 시설</h4><div class="near">{items}</div><p class="fine">· 매물에서 가장 가까운 곳까지의 직선거리입니다. 자료: 카카오맵</p>'
+
 def others_html(x, L):
     oth = sorted([y for y in L if y is not x and y['cat'] == x['cat']], key=lambda y: y['id'], reverse=True)[:6]
     items = ''.join(f'<a href="../{y["id"]}/"><small>{E(others_label(y["addr"]), False)}</small><p>{E(y["title"][:40], False)}</p><b>{E(y["price"], False)}</b></a>' for y in oth)
@@ -410,7 +434,7 @@ def page(x, L):
     dsub = E(x['addr'], False) + (f' · {E(zone, False)}' if zone else '')
     d8 = x['date'].replace('-', '.')
     comp = compare_html(x, L); cost = cost_html(x)
-    tabs = ''.join(t for t in [('<a href="#compare">가격 비교</a>' if comp else ''), ('<a href="#cost">사실 때 드는 돈</a>' if cost else ''),
+    tabs = ''.join(t for t in [('<a href="#land">토지 정보</a>' if x.get('land') else ''), ('<a href="#compare">가격 비교</a>' if comp else ''), ('<a href="#cost">사실 때 드는 돈</a>' if cost else ''),
                                '<a href="#loc">위치</a>', '<a href="#others">다른 매물</a>'])
     stag = ''.join(f'<a href="../../?q={E(t)}#listings">#{E(t, False)}</a>' for t in tags)
     deal_cls = 'r' if x['deal'] == '임대' else 'd'
@@ -446,8 +470,8 @@ def page(x, L):
                f'    <h2 class="sh" id="tags">검색 태그</h2>\n    <div class="stags">{stag}</div>\n'
                '    <div class="dfoot"><div><b>즐거운부동산중개사무소</b> · 대표공인중개사 지혜원<br><span>천안시 서북구 성환읍 왕지1길 237, 103호 · 등록번호 44133-2025-00115</span></div><a href="tel:01048990052">☎ 010-4899-0052</a></div>\n'
                '  </article>\n'
-               f'  <nav class="tabs">{tabs}</nav>\n  {comp}\n  {cost}\n'
-               f'  <section class="card" id="loc"><h3>위치</h3><div id="kmap" data-addr="{E(x["addr"])}"{geo_attr(x)}></div><p class="mapnote">{map_note(x)}</p></section>\n'
+               f'  <nav class="tabs">{tabs}</nav>\n  {land_html(x)}{comp}\n  {cost}\n'
+               f'  <section class="card" id="loc"><h3>위치</h3><div id="kmap" data-addr="{E(x["addr"])}"{geo_attr(x)}></div><p class="mapnote">{map_note(x)}</p>{near_html(x)}</section>\n'
                f'  {others_html(x, L)}\n</main>\n')
     out.append('<aside class="rside">\n  <div class="box rcard">\n'
                f'    <div class="tags" style="margin:0"><span class="tag {deal_cls}">{x["deal"]}</span><span class="tag">{x["cat"]}</span><span class="tag g">{no}</span></div>\n'

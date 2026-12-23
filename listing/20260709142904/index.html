@@ -127,7 +127,7 @@ $('ask').addEventListener('submit',e=>{e.preventDefault();const b=$('a-btn');if(
   .finally(()=>{b.disabled=false;b.textContent='상담 신청하기';});});
 const tabs=[...document.querySelectorAll('.tabs a')];
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}}),{rootMargin:'-40% 0px -55% 0px'});
-['compare','cost','loc','others'].forEach(id=>{const el=$(id);if(el)io.observe(el);});
+['land','compare','cost','loc','others'].forEach(id=>{const el=$(id);if(el)io.observe(el);});
 const gi=$('gimg');if(gi){const ts=[...document.querySelectorAll('.gt')];const cnt=document.querySelector('.gcount');ts.forEach((b,i)=>b.onclick=()=>{gi.src=b.dataset.src;ts.forEach(t=>t.classList.toggle('on',t===b));if(cnt)cnt.textContent=(i+1)+' / '+ts.length;});}
 const km=$('kmap');
 const sdk=document.createElement('script');sdk.src='https://dapi.kakao.com/v2/maps/sdk.js?appkey=887c4a27453d7d38b78a1b5c5089d17d&libraries=services&autoload=false';

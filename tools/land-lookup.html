@@ -18,9 +18,10 @@ pre{white-space:pre-wrap;word-break:break-all;background:#eaf1fd;padding:16px;bo
 <body>
 <main>
 <h1>토지 정보 조회</h1>
-<p>사무소에서만 쓰는 페이지입니다. 인증키와 지번은 저장되지 않고, 창을 닫으면 사라집니다.</p>
+<p>사무소에서만 쓰는 페이지입니다. 지번은 저장되지 않습니다. 인증키는 아래를 체크했을 때만 이 컴퓨터의 이 브라우저에 기억됩니다.</p>
 <form id="f">
 <label for="key">브이월드 인증키</label><input id="key" type="password" autocomplete="off" required>
+<label style="font-weight:400;margin-top:8px"><input id="keep" type="checkbox" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px">이 컴퓨터에 인증키 기억하기</label>
 <label for="addr">지번 (한 줄에 하나)</label><textarea id="addr" rows="4" required></textarea>
 <button type="submit" id="go">조회하기</button>
 </form>
@@ -29,24 +30,28 @@ pre{white-space:pre-wrap;word-break:break-all;background:#eaf1fd;padding:16px;bo
 </main>
 <script>
 {
-// 키·지번은 메모리에만 있고 어디에도 저장하지 않는다. 결과에도 키를 적지 않는다.
+// 지번은 저장하지 않는다. 키는 체크했을 때만 이 브라우저(localStorage)에 둔다. 결과에는 키를 적지 않는다.
 const $=id=>document.getElementById(id);
 const API='https://api.vworld.kr/ned/data/';
 const NEAR={'지하철역':'SW8','편의점':'CS2','카페':'CE7','은행':'BK9','관공서':'PO3','병원':'HP8','약국':'PM9','학교':'SC4','마트':'MT1','주유소':'OL7'};
 let n=0;
+const KEEP='vworld-key';try{const v=localStorage.getItem(KEEP);if(v){$('key').value=v;$('keep').checked=true;}}catch(e){}
+function keep(){try{if($('keep').checked)localStorage.setItem(KEEP,$('key').value.trim());else localStorage.removeItem(KEEP);}catch(e){}}
+$('keep').addEventListener('change',()=>{if(!$('keep').checked)keep();});
 function call(op,q){return new Promise(res=>{const cb='vw'+(++n),s=document.createElement('script');const t=setTimeout(()=>end({error:'시간 초과'}),20000);
   function end(v){clearTimeout(t);delete window[cb];s.remove();res(v);}
   window[cb]=end;s.onerror=()=>end({error:'연결 실패'});s.onload=()=>setTimeout(()=>end({error:'응답 형식이 다름'}),300);
   s.src=API+op+'?'+new URLSearchParams({...q,key:$('key').value.trim(),domain:'joyfulrealty.kr',format:'json',callback:cb});document.head.append(s);});}
 const geo=a=>new Promise(r=>new kakao.maps.services.Geocoder().addressSearch(a,(d,s)=>r(s==='OK'?d[0]:null)));
 const near=(c,x,y)=>new Promise(r=>new kakao.maps.services.Places().categorySearch(c,(d,s,p)=>r(s==='OK'?{within2km:p.totalCount,list:d.slice(0,3).map(e=>[e.place_name,+e.distance])}:null),{x,y,radius:c==='SW8'?10000:2000,sort:'distance'}));
-$('f').addEventListener('submit',async e=>{e.preventDefault();$('go').disabled=true;const out=[];$('out').textContent='';
+$('f').addEventListener('submit',async e=>{e.preventDefault();keep();$('go').disabled=true;const out=[];$('out').textContent='';
   for(const a of $('addr').value.split('\n').map(v=>v.trim()).filter(Boolean)){$('state').textContent='조회 중: '+a;const g=await geo(a),d=g&&g.address;
     if(!d||!d.b_code){out.push({addr:a,error:'지번을 찾지 못함'});continue;}
     const pnu=d.b_code+(d.mountain_yn==='Y'?2:1)+String(d.main_address_no).padStart(4,'0')+String(d.sub_address_no||0).padStart(4,'0');
     const r={addr:a,pnu,lat:+g.y,lng:+g.x};
     r.char=await call('getLandCharacteristics',{pnu,numOfRows:100,pageNo:1});
     r.price=await call('getIndvdLandPriceAttr',{pnu,numOfRows:100,pageNo:1});
+    r.years={};for(let y=new Date().getFullYear();y>=2012;y--){const v=await call('getIndvdLandPriceAttr',{pnu,stdrYear:y,numOfRows:10,pageNo:1});const f=v&&v.indvdLandPrices&&v.indvdLandPrices.field;if(f&&f.length)r.years[y]=+f[f.length-1].pblntfPclnd;}
     r.use=await call('getLandUseAttr',{pnu,numOfRows:100,pageNo:1});
     r.near={};for(const k in NEAR)r.near[k]=await near(NEAR[k],g.x,g.y);
     out.push(r);}
