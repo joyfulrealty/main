@@ -251,6 +251,14 @@ nav:not(.solid) .tel{background:#1f5fd6;border-color:#1f5fd6}
 .ov span{color:#1c2942;font-weight:500}
 .card h3{font-weight:700}
 @media(max-width:600px){.hero .in{padding-top:74px}.hero .search{margin-top:14px}#listings{padding-top:20px}.hero-shade{background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.9) 55%,rgba(255,255,255,.35) 100%)}.maplink{padding:6px 12px}.ov b{font-size:15px}}
+/* 대문과 매물 목록의 왼쪽 선 맞추기, 겹치는 사무소 이름은 스크롤했을 때만 표시 */
+nav .wrap,.hero .in{max-width:none;padding-inline:max(5vw,16px,calc((100% - 1240px)/2))}
+nav:not(.solid) .logo{visibility:hidden}
+.hero .in{padding-top:32px;padding-bottom:26px}
+.hero .search{margin-top:24px}
+@media(max-width:600px){.hero .in{padding-top:20px;padding-bottom:20px}.hero .search{margin-top:16px}}
+nav .wrap{flex-wrap:nowrap}.logo{white-space:nowrap}.menu{flex-wrap:nowrap}.menu a{white-space:nowrap}
+@media(max-width:960px){.menu{display:none}nav .tel{margin-left:auto}}
 </style>
 </head>
 <body>
