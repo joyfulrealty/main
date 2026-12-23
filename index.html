@@ -82,10 +82,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);outline:none}
 .sec-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px;padding-bottom:20px;border-bottom:1px solid var(--line)}
 .sec-h h2{font-size:clamp(28px,3.2vw,38px)}
 .sec-h p{margin:8px 0 0;color:var(--soft);font-size:15px}
-.chips{display:flex;gap:4px;flex-wrap:wrap}
-.chip{border:0;background:none;color:var(--soft);padding:10px 14px;font:400 15px "Noto Sans KR",sans-serif;cursor:pointer;min-height:44px;border-bottom:2px solid transparent}
-.chip:hover{color:var(--ink)}
-.chip[aria-pressed=true]{color:var(--ink);font-weight:500;border-bottom-color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:36px 28px}
 .card{background:none;border:0;display:flex;text-decoration:none;flex-direction:column;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit}
 .thumb{aspect-ratio:4/3;background:var(--tint);position:relative;overflow:hidden}
@@ -93,7 +89,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);outline:none}
 .card:hover .thumb svg{transform:scale(1.04)}
 .k-land{--kc:#0a9d58;--kbg:#e7f8ef;--ksh:rgba(10,157,88,.18)}.k-fac{--kc:#1d63e0;--kbg:#e9f1ff;--ksh:rgba(29,99,224,.18)}.k-shop{--kc:#ea6a0c;--kbg:#fff1e5;--ksh:rgba(234,106,12,.18)}.k-home{--kc:#7c4ce0;--kbg:#f2ecff;--ksh:rgba(124,76,224,.18)}
 .card .thumb{border-bottom:3px solid var(--kc,#1f5fd6)}.card .tag{background:var(--kc,var(--navy))}.card .type{color:var(--kc,#1f5fd6)}.card:hover h3{color:var(--kc,inherit)}.card .price{border-top-color:var(--kbg,var(--line))}
-.tile[class*=k-]{background:linear-gradient(160deg,#fff 40%,var(--kbg))}.tile[class*=k-]:hover{border-color:var(--kc)}.tile[class*=k-][aria-pressed=true]{border-color:var(--kc);box-shadow:0 0 0 2px var(--ksh)}.tile[class*=k-] .n{background:var(--kc)}.tile[class*=k-] svg [stroke="#1f5fd6"]{stroke:var(--kc)}
 
 .tag{position:absolute;top:14px;left:14px;background:var(--navy);color:#fff;font-size:13px;font-weight:400;padding:3px 10px}
 .card .body{padding:18px 2px 0;display:flex;flex-direction:column;gap:4px}
@@ -144,18 +139,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer b{color:#13233f}
 .plink{display:block;text-align:center;margin-top:14px;font-size:14px;color:var(--soft)}
 .all{margin-top:56px;border-top:1px solid var(--line);padding-top:20px}.all summary{cursor:pointer;font-weight:500;padding:8px 0}.all ul{columns:2 320px;padding-left:18px;font-size:14px;color:var(--soft)}.all li{break-inside:avoid;margin-bottom:6px}.all a{text-decoration:none}.all a:hover{text-decoration:underline}
-.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:-8px 0 36px}
-.tile{position:relative;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,#fff 40%,#eef4ff);padding:16px 16px 54px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);min-height:118px;overflow:hidden;transition:border-color .2s,transform .2s;text-decoration:none;display:block}
-.tile:hover{border-color:#1f5fd6;transform:translateY(-2px)}
-.tile[aria-pressed=true]{border-color:#1f5fd6;box-shadow:0 0 0 2px rgba(31,95,214,.18)}
-.tile small{display:block;font-size:11px;letter-spacing:.04em;color:#8a96ad}
-.tile b{display:block;font:500 20px "Noto Serif KR",serif;margin-top:2px}
-.tile .n{position:absolute;top:12px;right:12px;background:#1f5fd6;color:#fff;font-size:13px;font-weight:500;border-radius:999px;padding:1px 9px}
-.tile svg{position:absolute;right:10px;bottom:8px;width:64px;height:44px}
-.tile.map{background:linear-gradient(160deg,#1f5fd6,#174bb0);color:#fff;border-color:#1f5fd6}
-.tile.map small{color:rgba(255,255,255,.75)}
-@media(max-width:900px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .more-w{text-align:center;margin-top:44px}.more{background:none;color:var(--ink);border:1px solid var(--line);padding:14px 40px}.more:hover{background:var(--tint)}
 .desc{white-space:pre-line;font-size:15px;line-height:1.85;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
 .desc h4{margin:0 0 8px;font:500 16px "Noto Serif KR",serif}
@@ -200,6 +183,75 @@ nav:not(.solid){color:#1f1e1b;text-shadow:none}nav:not(.solid) .menu a{color:#3d
 @media(max-width:760px){.hero .search{grid-template-columns:repeat(3,minmax(0,1fr))}.hero .search label{padding:6px 10px;font-size:11px;border-bottom:1px solid #ece8de}.hero .search select,.hero .search input{font-size:13.5px}.hero .search label.q{grid-column:1/3;border-bottom:0}.hero .search .btn{grid-column:3;border-radius:0;min-height:0}}
 @media(max-width:600px){.hero .in{padding-top:92px}.hero .search{margin-top:22px}.hero p.lead{font-size:15px}.hero-shade{background:linear-gradient(180deg,rgba(250,248,243,.97) 0%,rgba(250,248,243,.9) 55%,rgba(250,248,243,.6) 100%)}}
 </style>
+<style id="list-v3">
+.sec-h{margin-bottom:20px}
+.maplink{font-size:15px;font-weight:500;color:var(--blue);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:9px 16px}
+.maplink:hover{border-color:var(--blue)}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.cats button,.conds button{font:400 15px/1.4 "Noto Sans KR",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);cursor:pointer;min-height:44px;transition:border-color .15s,background .15s}
+.cats button{border-radius:8px;padding:9px 16px;font-size:16px;font-weight:500}
+.cats i,.conds i{font-style:normal;font-weight:400;font-size:13px;color:var(--soft);margin-left:6px}
+.cats button:hover,.conds button:hover{border-color:#1f5fd6}
+.cats button[aria-pressed=true],.conds button[aria-pressed=true]{background:#1f5fd6;border-color:#1f5fd6;color:#fff}
+.cats button[aria-pressed=true] i,.conds button[aria-pressed=true] i{color:#fff}
+.conds{display:flex;flex-wrap:wrap;gap:10px 36px;align-items:center;background:var(--tint);border-radius:10px;padding:14px 18px;margin-bottom:28px}
+.cr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cr b{font-size:15px;margin-right:4px}
+.conds button{border-radius:999px;padding:6px 15px}
+.conds button:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.conds p{margin:0;flex-basis:100%;font-size:13px;color:var(--soft)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 18px}
+.card .thumb{border-bottom:0;border-radius:8px}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card .tag{top:8px;left:8px;border-radius:5px;padding:2px 9px;font-weight:500}
+.ov{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.93);color:#0e1b33;padding:6px 10px 7px;line-height:1.35}
+.ov b{display:block;font:700 16px/1.35 "Noto Sans KR",sans-serif;letter-spacing:-.02em}
+.ov span{display:block;font-size:13px;color:#3f4c66;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .body{padding:9px 2px 0;gap:1px}
+.card h3{font:500 15px/1.45 "Noto Sans KR",sans-serif;letter-spacing:-.01em}
+.card .addr{font-size:13px}
+@media(max-width:600px){.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.cats button{padding:9px 6px;font-size:15px}.conds{padding:12px;gap:12px}.cr{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;width:100%}.cr b{margin:0 2px 0 0}.conds button{padding:6px 2px;font-size:13.5px;white-space:nowrap}.conds i{margin-left:3px;font-size:12px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.ov{padding:5px 8px 6px}.ov b{font-size:14px}.ov span{font-size:12px}.card h3{font-size:14px}.card .thumb{aspect-ratio:1}}
+/* 여백 줄이기 */
+.hero{min-height:0}
+.hero .in{padding:84px max(5vw,16px) 22px}
+.hero h1{font-size:clamp(27px,2.9vw,38px)}
+.hero h1 .h1s{margin-bottom:6px;font-size:16px;font-weight:500;letter-spacing:.04em;color:#1f5fd6}
+.hero p.lead{margin-top:8px;color:#2b3852;font-weight:500}
+.hero .search{margin-top:20px}
+#listings{padding-top:26px}
+.sec-h{margin-bottom:14px;padding-bottom:12px;align-items:center}
+.sec-h>div{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(24px,2.4vw,30px);font-weight:700}
+.sec-h p{margin:0}
+/* 또렷하게: 글자 굵기·대비·사진 선명도 */
+:root{--soft:light-dark(#46526b,#b3bed3);--line:light-dark(#c9d3e3,#2c3d60);--tint:light-dark(#eaf1fd,#111d36)}
+body{font-weight:400}
+h2,h3{font-weight:700}
+.menu a{font-weight:500;color:#13233f}
+nav:not(.solid) .menu a{color:#13233f;text-shadow:0 0 8px #fff,0 0 3px #fff}
+nav:not(.solid) .tel{background:#1f5fd6;border-color:#1f5fd6}
+.hero-bg{filter:saturate(1.08) contrast(1.04)}
+.hero-shade{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.96) 26%,rgba(255,255,255,.62) 42%,rgba(255,255,255,0) 58%)}
+.search .btn{background:#1f5fd6}.search .btn:hover{background:#174bb0}
+.hero .search{border-color:#c9d3e3}.search label{color:#46526b}.search select,.search input{font-weight:500}
+.cats button{font-weight:700}
+.cats i,.conds i{font-weight:500}
+.conds button{font-weight:500}
+.cr b{font-weight:700}
+.card .thumb{border:1px solid var(--line);background:var(--kbg)}
+.card .tag{font-weight:700}
+.thumb svg [stroke^="rgba"]{stroke:var(--kc);stroke-opacity:.3}
+.thumb svg [stroke="#1f5fd6"]{stroke:var(--kc);stroke-width:3}
+.thumb svg .mark{fill-opacity:.75;stroke-width:3.5}
+.ov{background:#fff;border-top:2px solid var(--kc)}
+.ov b{font-size:17px;color:var(--kc)}
+.k-land .ov b{color:#067a43}.k-shop .ov b{color:#c25200}
+.k-land .tag{background:#078a4c}.k-shop .tag{background:#cf5a05}
+.ov span{color:#1c2942;font-weight:500}
+.card h3{font-weight:700}
+@media(max-width:600px){.hero .in{padding-top:74px}.hero .search{margin-top:14px}#listings{padding-top:20px}.hero-shade{background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.9) 55%,rgba(255,255,255,.35) 100%)}.maplink{padding:6px 12px}.ov b{font-size:15px}}
+</style>
 </head>
 <body>
 <nav>
@@ -234,10 +286,11 @@ nav:not(.solid){color:#1f1e1b;text-shadow:none}nav:not(.solid) .menu a{color:#3d
 <section class="band" id="listings">
   <div class="wrap">
     <div class="sec-h">
-      <div><p class="kick">지금 소개하는 매물</p><h2>추천 매물</h2><p id="count"></p></div>
-      <div class="chips" id="chips"></div>
+      <div><h2>추천 매물</h2><p id="count"></p></div>
+      <a class="maplink" href="map.html">지도로 보기</a>
     </div>
-    <div class="tiles" id="tiles"></div>
+    <div class="cats" id="cats" role="group" aria-label="매물 종류"></div>
+    <div class="conds" id="conds" role="group" aria-label="평수별 매물 찾기"></div>
     <div class="grid" id="grid"></div>
     <div class="more-w"><button class="btn more" id="more" type="button">매물 더 보기</button></div>
     <!-- all -->
@@ -335,27 +388,52 @@ function pic(x){
   else{let w='';for(let rr=0;rr<5;rr++)for(let c=0;c<3;c++)w+=`<rect x="${158+c*32}" y="${72+rr*30}" width="20" height="16" fill="none" stroke="${ink}" stroke-width="1"/>`;g+=`<rect x="140" y="50" width="120" height="190" fill="#fff" stroke="${ink}" stroke-width="1.6"/><line x1="140" y1="62" x2="260" y2="62" stroke="${gold}" stroke-width="2.2"/>${w}<line x1="60" y1="240" x2="340" y2="240" stroke="${ink}" stroke-width="1.6"/>`;}
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`;
 }
-const types=['전체','토지','공장·창고','상가·사무실','주거·건물'];
-const st={type:'',deal:'',area:'',q:''},PAGE=12;let shown=PAGE,L=[];
-const grid=document.getElementById('grid'),chips=document.getElementById('chips'),count=document.getElementById('count'),more=document.getElementById('more');
+// 카테고리: [이름, 이 매물이 들어가는지]. 모든 매물은 어느 한 곳에는 들어간다.
+const CATS=[['전체',()=>true],['공장·창고 매매',x=>x.cat==='공장·창고'&&x.deal==='매매'],['공장·창고 임대',x=>x.cat==='공장·창고'&&x.deal==='임대'],['토지 매매',x=>x.cat==='토지'&&x.deal==='매매'],['상가 매매·임대',x=>x.cat==='상가·사무실'],['기타',x=>x.cat==='주거·건물'||(x.cat==='토지'&&x.deal!=='매매')]];
+// 평수: 건물은 연면적(없으면 건물·건축·전용면적), 토지는 땅 면적
+const SIZES=[['200평 미만',p=>p<200],['500평 미만',p=>p>=200&&p<500],['500평 이상',p=>p>=500]];
+const pyIn=v=>{const m=String(v||'').match(/([\d,.]+)\s*평/);return m?+m[1].replace(/,/g,''):null;};
+const rowv=(x,k)=>(x.rows.find(r=>r[0]===k)||[])[1];
+function size(x){
+  if(x._s)return x._s;
+  if(x.cat==='토지')return x._s={n:'땅',py:x.land_py||pyIn(x.area)};
+  for(const k of ['연면적','건물면적','건축면적','전용면적']){const p=pyIn(rowv(x,k));if(p)return x._s={n:k==='전용면적'?'전용':k==='연면적'?'연면적':'건물',py:p};}
+  return x._s={n:'',py:null};
+}
+const won=v=>{const e=Math.floor(v/10000),m=v%10000;return (e?e+'억':'')+(e&&m?' ':'')+(m||!e?m.toLocaleString()+'만':'');};
+const priceS=x=>x.deal==='임대'&&x.dep!=null&&x.rent!=null?won(x.dep)+' / 월 '+won(x.rent):x.price;
+function cond(x){
+  const s=size(x),o=[];if(s.py)o.push(s.n+' '+s.py.toLocaleString()+'평');
+  if(x.cat!=='토지'&&x.land_py)o.push('땅 '+(+x.land_py).toLocaleString()+'평');
+  if(x.cat==='토지'){const z=rowv(x,'용도지역');if(z)o.push(z.split(/[ (,·]/)[0].replace(/지역$/,''));}
+  return o.join(' · ')||x.area;
+}
+const st={group:0,sdeal:'',size:-1,type:'',deal:'',area:'',q:''},PAGE=20;let shown=PAGE,L=[];
+const grid=document.getElementById('grid'),cats=document.getElementById('cats'),conds=document.getElementById('conds'),count=document.getElementById('count'),more=document.getElementById('more');
+const sizeOk=(x,d,i)=>x.deal===d&&(st.group===3||st.group===5||x.cat!=='토지')&&size(x).py!=null&&SIZES[i][1](size(x).py);
 const norm=t=>String(t).toLowerCase().replace(/[,\s]/g,'');
 function hay(x){return x._h||(x._h=norm([x.no,'매물번호'+x.no,x.title,x.addr,x.kind,x.cat,x.deal,x.status||'',x.price,x.area,x.desc,...(x.tags||[]),...x.rows.map(r=>r[0]+r[1])].join(' ')));}
 function list(){
   const terms=st.q.trim().toLowerCase().replace(/^(?:no\.?|매물번호)\s*/,'').split(/\s+/).map(norm).filter(Boolean);
-  return L.filter(x=>(!st.type||x.cat===st.type)&&(!st.deal||x.deal===st.deal)&&(!st.area||x.region===st.area)&&terms.every(t=>hay(x).includes(t)));
+  return L.filter(x=>CATS[st.group][1](x)&&(st.size<0||sizeOk(x,st.sdeal,st.size))&&(!st.type||x.cat===st.type)&&(!st.deal||x.deal===st.deal)&&(!st.area||x.region===st.area)&&terms.every(t=>hay(x).includes(t)));
 }
 function render(){
-  chips.innerHTML=types.map(t=>{const v=t==='전체'?'':t;return `<button class="chip" type="button" data-t="${v}" aria-pressed="${v===st.type}">${t}</button>`}).join('');
+  cats.innerHTML=CATS.map((c,i)=>`<button type="button" data-g="${i}" aria-pressed="${i===st.group}">${c[0]}<i>${L.length?L.filter(c[1]).length:''}</i></button>`).join('');
+  const G=L.filter(CATS[st.group][1]);
+  conds.innerHTML=['매매','임대'].filter(d=>!L.length||G.some(x=>x.deal===d)).map(d=>`<div class="cr"><b>${d}</b>${SIZES.map((z,i)=>{const n=G.filter(x=>sizeOk(x,d,i)).length;return `<button type="button" data-d="${d}" data-s="${i}" aria-label="${d} ${z[0]} ${n}건" aria-pressed="${st.sdeal===d&&st.size===i}"${n?'':' disabled'}>${z[0]}<i>${n}</i></button>`;}).join('')}</div>`).join('')+`<p>${st.group===3?'땅 면적 기준':st.group===0?'건물 연면적 기준 (토지는 위의 \'토지 매매\'에서 찾아 주세요)':'건물 연면적 기준'} · 500평 미만은 200평부터 500평 사이</p>`;
   const r=list();
   count.textContent=`조건에 맞는 매물 ${r.length}건 · 최근 등록순`;
-  grid.innerHTML=r.length?r.slice(0,shown).map(x=>`<a class="card ${KC[x.cat]||''}" href="listing/${x.id}/" data-id="${x.id}"><div class="thumb">${x.photo?`<img src="${esc(x.photo)}" alt="${esc(x.title)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`:pic(x)}<span class="tag"${x.status?' style="background:#8a94a6"':''}>${esc(x.status||x.deal)}</span></div><div class="body"><span class="type">${esc(x.kind)} · ${esc(x.no)}</span><h3>${esc(x.title)}</h3><div class="addr">${esc(x.addr)}</div><div class="facts">${esc(x.area)}</div><div class="price">${esc(x.price)}</div></div></a>`).join(''):'<div class="empty">조건에 맞는 매물이 아직 없습니다. 찾으시는 매물을 말씀해 주시면 따로 알아봐 드립니다.</div>';
+  grid.innerHTML=r.length?r.slice(0,shown).map(x=>`<a class="card ${KC[x.cat]||''}" href="listing/${x.id}/" data-id="${x.id}"><div class="thumb">${x.photo?`<img src="${esc(x.photo)}" srcset="${esc(x.photo)} 240w, ${esc(x.photo.replace(/t(\d+\.jpg)$/,'$1'))} 1280w" sizes="230px" alt="${esc(x.title)}" loading="lazy">`:pic(x)}<span class="tag"${x.status?' style="background:#66728a"':''}>${esc(x.status||x.deal)}</span><div class="ov"><b>${esc(priceS(x))}</b><span>${esc(cond(x))}</span></div></div><div class="body"><h3>${esc(x.title)}</h3><div class="addr">${esc(x.addr)}</div></div></a>`).join(''):'<div class="empty">조건에 맞는 매물이 아직 없습니다. 찾으시는 매물을 말씀해 주시면 따로 알아봐 드립니다.</div>';
   more.style.display=r.length>shown?'':'none';
   more.textContent=`매물 더 보기 (${Math.min(PAGE,r.length-shown)}건)`;
 }
 function reset(){shown=PAGE;render();}
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.type=b.dataset.t;document.getElementById('s-type').value=st.type;if(L.length)tiles();reset();});
+const SID={type:'s-type',deal:'s-deal',area:'s-area',q:'s-q'};
+function clearForm(){for(const k in SID){st[k]='';document.getElementById(SID[k]).value='';}}
+cats.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;clearForm();st.group=+b.dataset.g;st.size=-1;st.sdeal='';reset();cats.children[st.group].focus({preventScroll:true});});
+conds.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d,i=+b.dataset.s,on=st.sdeal===d&&st.size===i;st.sdeal=on?'':d;st.size=on?-1:i;reset();conds.querySelector(`[data-d="${d}"][data-s="${i}"]`).focus({preventScroll:true});});
 more.addEventListener('click',()=>{shown+=PAGE;render();});
-document.getElementById('search').addEventListener('submit',e=>{e.preventDefault();st.type=document.getElementById('s-type').value;st.deal=document.getElementById('s-deal').value;st.area=document.getElementById('s-area').value;st.q=document.getElementById('s-q').value;reset();document.getElementById('listings').scrollIntoView();});
+document.getElementById('search').addEventListener('submit',e=>{e.preventDefault();st.group=0;st.size=-1;st.sdeal='';st.type=document.getElementById('s-type').value;st.deal=document.getElementById('s-deal').value;st.area=document.getElementById('s-area').value;st.q=document.getElementById('s-q').value;reset();document.getElementById('listings').scrollIntoView();});
 const dlg=document.getElementById('dlg'),din=document.getElementById('dlg-in');
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const g=id=>document.getElementById(id);const ok=g('ok'),b=g('f-btn');if(b.disabled)return;
@@ -366,10 +444,7 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();co
   .finally(()=>{ok.classList.add('show');b.disabled=false;b.textContent='매물 접수하기';});});
 const nv=document.querySelector('nav');const onS=()=>nv.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
 render();
-const TI={'토지':['LAND','<path d="M2 34 L20 26 L62 30 L62 42 L2 42Z" fill="#b6d98a"/><path d="M22 10 L44 8 L48 24 L26 27Z" fill="#ffc21a" fill-opacity=".4" stroke="#f5b400" stroke-width="2"/>'],'공장·창고':['FACTORY','<path d="M4 40 L4 18 L16 12 L16 18 L28 12 L28 18 L40 12 L40 18 L60 18 L60 40Z" fill="#fff" stroke="#1f5fd6" stroke-width="1.6"/><line x1="4" y1="22" x2="60" y2="22" stroke="#f5b400" stroke-width="2"/>'],'상가·사무실':['STORE','<rect x="14" y="6" width="36" height="34" fill="#fff" stroke="#1f5fd6" stroke-width="1.6"/><path d="M14 22 L50 22 L47 27 L17 27Z" fill="#ffc21a" fill-opacity=".55"/>'],'주거·건물':['BUILDING','<rect x="22" y="2" width="22" height="40" fill="#fff" stroke="#1f5fd6" stroke-width="1.6"/><line x1="22" y1="7" x2="44" y2="7" stroke="#f5b400" stroke-width="2"/>']};
-function tiles(){const t=document.getElementById('tiles');t.innerHTML=Object.keys(TI).map(k=>`<button class="tile ${KC[k]||''}" type="button" data-t="${k}" aria-pressed="${st.type===k}"><small>${TI[k][0]}</small><b>${k}</b><span class="n">${L.filter(x=>x.cat===k).length}</span><svg viewBox="0 0 64 44" aria-hidden="true">${TI[k][1]}</svg></button>`).join('')+`<a class="tile map" href="map.html"><small>MAP</small><b>지도로 보기</b><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M6 8 L22 4 L42 10 L58 6 L58 38 L42 42 L22 36 L6 40Z" fill="rgba(255,255,255,.15)" stroke="#fff" stroke-width="1.4"/><circle cx="36" cy="20" r="6" fill="#ffc21a"/></svg></a>`;}
-document.getElementById('tiles').addEventListener('click',e=>{const b=e.target.closest('button.tile');if(!b)return;st.type=st.type===b.dataset.t?'':b.dataset.t;document.getElementById('s-type').value=st.type;tiles();reset();});
-fetch('listings.json').then(r=>r.json()).then(d=>{L=d.slice().reverse();{const u=new URLSearchParams(location.search);const c=u.get('cat'),dl=u.get('deal'),rg=u.get('region'),q=u.get('q');if(c){st.type=c;document.getElementById('s-type').value=c;}if(dl){st.deal=dl;document.getElementById('s-deal').value=dl;}if(rg){st.area=rg;document.getElementById('s-area').value=rg;}if(q){st.q=q;document.getElementById('s-q').value=q;}}tiles();document.getElementById('st-n').textContent=d.length+'건';render();}).catch(()=>{count.textContent='매물 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';});
+fetch('listings.json').then(r=>r.json()).then(d=>{L=d.slice().reverse();{const u=new URLSearchParams(location.search);const c=u.get('cat'),dl=u.get('deal'),rg=u.get('region'),q=u.get('q');if(c){st.type=c;document.getElementById('s-type').value=c;}if(dl){st.deal=dl;document.getElementById('s-deal').value=dl;}if(rg){st.area=rg;document.getElementById('s-area').value=rg;}if(q){st.q=q;document.getElementById('s-q').value=q;}}document.getElementById('st-n').textContent=d.length+'건';render();}).catch(()=>{count.textContent='매물 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';});
 
 }
 </script>
