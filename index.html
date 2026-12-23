@@ -259,6 +259,40 @@ nav:not(.solid) .logo{visibility:hidden}
 @media(max-width:600px){.hero .in{padding-top:20px;padding-bottom:20px}.hero .search{margin-top:16px}}
 nav .wrap{flex-wrap:nowrap}.logo{white-space:nowrap}.menu{flex-wrap:nowrap}.menu a{white-space:nowrap}
 @media(max-width:960px){.menu{display:none}nav .tel{margin-left:auto}}
+/* 대표 분양 배너 */
+.wang{background:#1f5fd6;color:#fff}
+.wi{padding:30px max(5vw,16px,calc((100% - 1240px)/2)) 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(20px,3.5vw,52px);align-items:center}
+.wk{margin:0 0 10px;font-size:16px;font-weight:500}.wk b{background:#ffc21a;color:#0e1b33;font-weight:700;border-radius:6px;padding:4px 11px;margin-right:10px}
+.wang h2{font:700 clamp(27px,3.1vw,42px)/1.25 "Noto Sans KR",sans-serif;letter-spacing:-.04em}
+.wprice{margin:2px 0 6px;color:#ffd23f;font-weight:700;font-size:clamp(76px,9.4vw,128px);line-height:1.08;letter-spacing:-.05em;white-space:nowrap}
+.wprice span{font-size:.24em;color:#fff;letter-spacing:0}.wprice i{font-style:normal;font-size:.62em}
+.wl{margin:0;font-size:17px;font-weight:500;line-height:1.65}
+.wb{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.wb>*{font:700 17px/1.3 "Noto Sans KR",sans-serif;border-radius:8px;padding:14px 20px;min-height:50px;text-decoration:none;cursor:pointer;border:2px solid #ffc21a}
+.w1{background:#ffc21a;color:#0e1b33}.w1:hover{background:#ffd23f}
+.w2{background:none;color:#fff;border-color:#fff!important}.w2:hover{background:#fff;color:#1f5fd6}
+.wang figure{margin:0}.wp{display:block;width:100%;height:auto}
+.wp polygon{fill:#ffd23f;stroke:#1f5fd6;stroke-width:5;stroke-linejoin:round}
+.wp text{font:700 27px "Noto Sans KR",sans-serif;fill:#0e1b33;text-anchor:middle;dominant-baseline:middle;letter-spacing:-.03em}.wp .b{font-size:36px}.wp .r{font-size:20px;fill:#fff;}
+.wang figcaption{font-size:13px;text-align:right;margin-top:4px}
+.wf{list-style:none;margin:0;padding:13px max(5vw,16px,calc((100% - 1240px)/2));background:#ffc21a;color:#0e1b33;display:flex;flex-wrap:wrap;gap:4px 34px;font-size:16px;font-weight:500}.wf b{font-weight:700;margin-right:8px}
+@media(max-width:860px){.wi{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:600px){.wi{padding-top:22px;padding-bottom:16px}.wk{font-size:14px}.wl{font-size:15.5px}.wl br{display:none}.wb{margin-top:14px}.wb>*{flex:1 1 100%;text-align:center}.wp text{font-size:31px}.wp .b{font-size:42px}.wp .r{display:none}.wf{font-size:14px;gap:2px 18px}}
+/* 배너 높이 절반 + 분양 중 깜빡임 */
+.wi{padding-block:16px 12px;grid-template-columns:auto minmax(250px,1fr) minmax(0,370px);gap:clamp(20px,3vw,48px)}
+.wk{margin-bottom:4px;font-size:15px}
+.wang h2{font-size:clamp(23px,2.2vw,30px)}
+.wprice{margin:0;font-size:clamp(58px,5.4vw,76px);line-height:1.1}.wprice span{font-size:.28em}
+.wl{font-size:16px;line-height:1.55}
+.wb{margin-top:12px;gap:8px}.wb>*{font-size:15px;padding:9px 14px;min-height:44px}
+.wp text{font-size:42px}.wp .b{font-size:50px}
+.wang figcaption{margin-top:2px}
+.wf{padding-block:6px;font-size:15px}
+.wk b{display:inline-block;animation:sale 1.1s ease-in-out infinite}
+@keyframes sale{0%,100%{background:#ffc21a;color:#0e1b33;box-shadow:0 0 0 0 rgba(255,210,63,.9)}50%{background:#ff3b30;color:#fff;box-shadow:0 0 0 9px rgba(255,210,63,0);transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.wk b{animation:none}}
+@media(max-width:1020px){.wi{grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:10px 24px}.wm{grid-column:1/-1;grid-row:2}}
+@media(max-width:700px){.wi{grid-template-columns:minmax(0,1fr);padding-block:16px 14px}.wang figure{display:none}.wm{grid-row:auto}.wl{font-size:15px}.wb{flex-wrap:nowrap;margin-top:10px}.wb>*{flex:1 1 0;font-size:14.5px;padding:10px 6px}.wf{font-size:13.5px;gap:0 14px}}
 </style>
 </head>
 <body>
@@ -290,6 +324,23 @@ nav .wrap{flex-wrap:nowrap}.logo{white-space:nowrap}.menu{flex-wrap:nowrap}.menu
     </div>
   </div>
 </header>
+
+<!-- 대표 분양: 왕림리 공장부지 (내릴 때는 이 section 만 지우면 됨) -->
+<section class="wang" aria-labelledby="wang-h">
+  <div class="wi">
+    <div class="wt">
+      <p class="wk"><b>분양 중</b>천안시 서북구 성환읍 왕림리</p>
+      <h2 id="wang-h">성환 왕림리 공장·창고부지</h2>
+      <p class="wprice"><span>평당</span> 110<i>만원</i></p>
+    </div>
+    <div class="wm">
+      <p class="wl">토목 인허가와 부지 조성 공사를 마친 상태로 넘겨 드립니다. 500평부터 2,500평까지, 필요한 크기로 고르세요.</p>
+      <div class="wb"><a class="w1" href="tel:01048990052">전화 상담</a><button class="w2" type="button" id="wang-go">왕림리 부지 보기</button></div>
+    </div>
+    <figure><svg class="wp" viewBox="0 0 1130 500" role="img" aria-label="왕림리 공장부지 1차 배치도. 500평부터 2,500평까지 8개 부지가 도로에 접해 있습니다."><g fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round"><path d="M125 490 L22 318 L70 255 L110 196 L225 100 L380 76 L500 18 L632 48 L690 52 L1092 294" stroke-width="22"/><path d="M388 84 L520 168" stroke-width="18"/><path d="M1108 262 L1012 498" stroke-width="22"/></g><polygon points="76,279 122,218 213,287 185,302 208,361 177,407"/><polygon points="122,218 195,154 330,249 277,337 213,287"/><polygon points="195,154 240,116 340,97 375,96 409,125 330,249"/><polygon points="409,125 511,185 430,318 406,318 289,348 283,340 330,249"/><polygon points="521,170 592,210 530,311 438,317"/><polygon points="397,90 502,37 632,69 681,71 592,210"/><polygon points="681,71 814,153 718,304 530,311"/><polygon points="814,153 1076,310 990,486 755,350 718,304"/><text x="148" y="300">601</text><text x="228" y="248">756</text><text x="315" y="165">763</text><text x="398" y="245">1,000</text><text x="520" y="258">500</text><text x="560" y="115">1,000</text><text x="692" y="200" class=b>1,500</text><text x="890" y="320" class=b>2,500</text></svg><figcaption>1차 배치도 · 단위: 평 (계획안, 변경될 수 있음)</figcaption></figure>
+  </div>
+  <ul class="wf"><li><b>국도 34호선</b>1.6km</li><li><b>성환종축장 국가산단 후보지</b>2.9km</li><li><b>북천안IC</b>7.8km</li><li><b>건폐율</b>40%, 완화 기준 충족 시 최대 50%</li></ul>
+</section>
 
 <section class="band" id="listings">
   <div class="wrap">
@@ -442,6 +493,7 @@ cats.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
 conds.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d,i=+b.dataset.s,on=st.sdeal===d&&st.size===i;st.sdeal=on?'':d;st.size=on?-1:i;reset();conds.querySelector(`[data-d="${d}"][data-s="${i}"]`).focus({preventScroll:true});});
 more.addEventListener('click',()=>{shown+=PAGE;render();});
 document.getElementById('search').addEventListener('submit',e=>{e.preventDefault();st.group=0;st.size=-1;st.sdeal='';st.type=document.getElementById('s-type').value;st.deal=document.getElementById('s-deal').value;st.area=document.getElementById('s-area').value;st.q=document.getElementById('s-q').value;reset();document.getElementById('listings').scrollIntoView();});
+document.getElementById('wang-go').addEventListener('click',()=>{clearForm();st.group=3;st.size=-1;st.sdeal='';st.q='왕림리';document.getElementById('s-q').value='왕림리';reset();document.getElementById('listings').scrollIntoView();});
 const dlg=document.getElementById('dlg'),din=document.getElementById('dlg-in');
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const g=id=>document.getElementById(id);const ok=g('ok'),b=g('f-btn');if(b.disabled)return;
