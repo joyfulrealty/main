@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>토지 정보 조회 (사무소용)</title>
+<style>
+body{margin:0;padding:32px 20px;font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;color:#0e1b33;background:#fff}
+main{max-width:760px;margin:0 auto}h1{font-size:24px;margin:0 0 8px}p{margin:0 0 20px;color:#46526b}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,textarea{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid #c9d3e3;border-radius:8px}
+button{margin-top:16px;font:700 16px/1 inherit;font-family:inherit;background:#1f5fd6;color:#fff;border:0;border-radius:8px;padding:15px 24px;cursor:pointer}
+pre{white-space:pre-wrap;word-break:break-all;background:#eaf1fd;padding:16px;border-radius:8px;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>토지 정보 조회</h1>
+<p>사무소에서만 쓰는 페이지입니다. 인증키와 지번은 저장되지 않고, 창을 닫으면 사라집니다.</p>
+<form id="f">
+<label for="key">브이월드 인증키</label><input id="key" type="password" autocomplete="off" required>
+<label for="addr">지번 (한 줄에 하나)</label><textarea id="addr" rows="4" required></textarea>
+<button type="submit" id="go">조회하기</button>
+</form>
+<p id="state" role="status" style="margin-top:16px"></p>
+<pre id="out"></pre>
+</main>
+<script>
+{
+// 키·지번은 메모리에만 있고 어디에도 저장하지 않는다. 결과에도 키를 적지 않는다.
+const $=id=>document.getElementById(id);
+const API='https://api.vworld.kr/ned/data/';
+const NEAR={'지하철역':'SW8','편의점':'CS2','카페':'CE7','은행':'BK9','관공서':'PO3','병원':'HP8','약국':'PM9','학교':'SC4','마트':'MT1','주유소':'OL7'};
+let n=0;
+function call(op,q){return new Promise(res=>{const cb='vw'+(++n),s=document.createElement('script');const t=setTimeout(()=>end({error:'시간 초과'}),20000);
+  function end(v){clearTimeout(t);delete window[cb];s.remove();res(v);}
+  window[cb]=end;s.onerror=()=>end({error:'연결 실패'});s.onload=()=>setTimeout(()=>end({error:'응답 형식이 다름'}),300);
+  s.src=API+op+'?'+new URLSearchParams({...q,key:$('key').value.trim(),domain:'joyfulrealty.kr',format:'json',callback:cb});document.head.append(s);});}
+const geo=a=>new Promise(r=>new kakao.maps.services.Geocoder().addressSearch(a,(d,s)=>r(s==='OK'?d[0]:null)));
+const near=(c,x,y)=>new Promise(r=>new kakao.maps.services.Places().categorySearch(c,(d,s,p)=>r(s==='OK'?{within2km:p.totalCount,list:d.slice(0,3).map(e=>[e.place_name,+e.distance])}:null),{x,y,radius:c==='SW8'?10000:2000,sort:'distance'}));
+$('f').addEventListener('submit',async e=>{e.preventDefault();$('go').disabled=true;const out=[];$('out').textContent='';
+  for(const a of $('addr').value.split('\n').map(v=>v.trim()).filter(Boolean)){$('state').textContent='조회 중: '+a;const g=await geo(a),d=g&&g.address;
+    if(!d||!d.b_code){out.push({addr:a,error:'지번을 찾지 못함'});continue;}
+    const pnu=d.b_code+(d.mountain_yn==='Y'?2:1)+String(d.main_address_no).padStart(4,'0')+String(d.sub_address_no||0).padStart(4,'0');
+    const r={addr:a,pnu,lat:+g.y,lng:+g.x};
+    r.char=await call('getLandCharacteristics',{pnu,numOfRows:100,pageNo:1});
+    r.price=await call('getIndvdLandPriceAttr',{pnu,numOfRows:100,pageNo:1});
+    r.use=await call('getLandUseAttr',{pnu,numOfRows:100,pageNo:1});
+    r.near={};for(const k in NEAR)r.near[k]=await near(NEAR[k],g.x,g.y);
+    out.push(r);}
+  $('out').textContent=JSON.stringify(out);$('state').textContent='조회가 끝났습니다.';$('go').disabled=false;});
+const k=document.createElement('script');k.src='https://dapi.kakao.com/v2/maps/sdk.js?appkey=887c4a27453d7d38b78a1b5c5089d17d&libraries=services&autoload=false';
+k.onload=()=>kakao.maps.load(()=>{$('state').textContent='준비됐습니다.';});k.onerror=()=>{$('state').textContent='카카오 지도를 불러오지 못했습니다.';};document.head.append(k);
+}
+</script>
+</body>
+</html>
