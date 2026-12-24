@@ -1,10 +1,14 @@
 name: 실거래가 갱신
 on:
+  schedule:
+    - cron: '20 20 * * *'   # 매일 새벽 5시 20분(한국 시간), 공개 후에만 작동
+  workflow_dispatch:
   push:
     branches: [silgeorae]
     paths: [tools/fetch_deals.py, .github/workflows/deals.yml]
 permissions:
   contents: write
+  pages: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
@@ -17,6 +21,9 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add deals_raw.json
-          git commit -m "실거래가 시험 자료" || exit 0
+          git add deals.json
+          git commit -m "실거래가 자료 갱신" || exit 0
           git push
+          if [ "$GITHUB_REF_NAME" = main ]; then gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds; fi
+        env:
+          GH_TOKEN: ${{ github.token }}

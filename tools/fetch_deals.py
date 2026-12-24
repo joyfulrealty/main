@@ -60,9 +60,44 @@ def main():
                     break
                 page += 1
             time.sleep(.2)
-    print('받은 건수', dict(seen), '/ 저장', dict(collections.Counter(d['kind'] for d in out)))
-    json.dump({'fetched': datetime.datetime.now(KST).isoformat(timespec='minutes'), 'raw': out},
-              open(os.path.join(ROOT, 'deals_raw.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    print('받은 건수', dict(seen))
+    rows = compact(out)
+    print('홈페이지에 싣는 건수', dict(collections.Counter(r[0] for r in rows)))
+    if min(collections.Counter(r[0] for r in rows).get(k, 0) for k in 'lf') == 0:
+        sys.exit('비어 있는 종류가 있어 이전 자료를 그대로 둠')
+    with open(os.path.join(ROOT, 'deals.json'), 'w', encoding='utf-8') as f:
+        f.write('{"date":"%s","rows":[\n' % datetime.datetime.now(KST).date())
+        f.write(',\n'.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in rows) + '\n]}\n')
 
 
-main()
+def compact(raw):
+    """[종류 l토지 f공장, 날짜, 시군구, 읍면동, 리, 용도지역, 지목/건물용도, 토지㎡, 건물㎡, 금액(만원), 중개 1/직거래 0, 준공연도]
+    해제된 거래, 지분 거래, 도로·하천 같은 땅, 지식산업센터(집합)는 뺀다. 지번과 매도·매수인 구분은 싣지 않는다."""
+    today = datetime.datetime.now(KST).date()
+    start = today.replace(day=1).replace(year=today.year - 1).isoformat()
+    rows = []
+    for d in raw:
+        if d.get('cdealType') or d.get('shareDealingType'):
+            continue
+        date = f"{d['dealYear']}-{int(d['dealMonth']):02d}-{int(d['dealDay']):02d}"
+        if date < start:
+            continue
+        won = int(d['dealAmount'].replace(',', ''))
+        town, _, ri = d['umdNm'].partition(' ')
+        use = d.get('landUse', '')
+        use = use if not use or use.endswith('지역') or use == '용도미지정' else use + '지역'
+        head = [date, d['sggNm'], town, ri, use]
+        tail = [won, 1 if d.get('dealingGbn') == '중개거래' else 0]
+        if d['kind'] == 'land':
+            if d['jimok'] in ('도로', '철도용지', '유지', '구거', '하천', '제방', '묘지'):
+                continue
+            rows.append(['l', *head, d['jimok'], float(d['dealArea']), 0, *tail, ''])
+        elif d.get('buildingType') == '일반' and d.get('buildingUse') in ('공장', '창고시설'):
+            rows.append(['f', *head, d['buildingUse'].replace('시설', ''), float(d.get('plottageAr') or 0),
+                         float(d.get('buildingAr') or 0), *tail, d.get('buildYear', '')])
+    rows.sort(key=lambda r: (r[1], r[3], r[4], r[9]), reverse=True)
+    return rows
+
+
+if __name__ == '__main__':
+    main()

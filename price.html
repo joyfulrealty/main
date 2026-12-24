@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>천안·아산 공장·토지 실거래가 | 즐거운부동산중개사무소</title>
+<meta name="claude:search" content="천안·아산 공장·창고와 성환읍·직산읍 토지의 실거래가를 보는 부동산 시세 화면. 지역, 용도지역, 거래 방식으로 골라 평당가와 거래 목록을 확인한다. 흰 바탕에 파란색 현황판.">
+<meta name="description" content="천안·아산 공장·창고, 성환읍·직산읍 토지의 실거래가를 평당가로 확인하세요. 국토교통부 실거래가 자료. 즐거운부동산중개사무소">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="canonical" href="https://joyfulrealty.kr/price.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#13233f;--soft:#56627b;--line:#e1e7f0;--tint:#f3f6fb;--blue:#1f5fd6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.6 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit}h1,h2,p{margin:0}
+.w{max-width:1120px;margin:0 auto;padding-inline:16px}
+:focus-visible{outline:3px solid #8fb4f5;outline-offset:2px}
+header{display:flex;align-items:center;gap:12px 20px;padding:12px max(2vw,16px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font:700 18px "Noto Serif KR",serif;text-decoration:none}
+.nav{display:flex;gap:18px;margin-left:auto;font-size:14px;flex-wrap:wrap}.nav a{text-decoration:none;color:#33415c}.nav a[aria-current]{color:var(--blue);font-weight:500}
+.tel{background:var(--blue);color:#fff;text-decoration:none;padding:6px 12px;font-weight:500;white-space:nowrap;font-size:14px}
+.top{background:var(--tint);border-bottom:1px solid var(--line);padding-block:32px 0}
+h1{font:700 clamp(26px,5vw,38px)/1.25 "Noto Serif KR",serif}
+.top p{color:var(--soft);margin-top:8px}
+.tabs{display:flex;gap:4px;margin-top:22px}
+.tabs button{font:500 16px "Noto Sans KR",sans-serif;border:1px solid transparent;border-bottom:0;background:none;color:var(--soft);padding:11px 18px;min-height:46px;cursor:pointer;border-radius:8px 8px 0 0}
+.tabs button[aria-selected=true]{background:#fff;border-color:var(--line);color:var(--blue);font-weight:700;margin-bottom:-1px}
+.f{display:flex;gap:8px;flex-wrap:wrap;padding-block:20px 6px}
+.f select,.more{font:400 16px "Noto Sans KR",sans-serif;min-height:44px;padding:8px 12px;border:1px solid #cfd8e6;border-radius:6px;background:#fff;color:var(--ink)}
+.sum{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;padding-block:20px 34px}
+.big{font-size:clamp(34px,7vw,50px);font-weight:700;line-height:1.15;color:var(--blue);white-space:nowrap}
+.big small{font-size:.45em;font-weight:500;color:var(--ink)}
+.sub{color:var(--soft);font-size:15px;margin-top:8px}
+h2{font-size:18px;font-weight:700}
+.bar{display:grid;grid-template-columns:8.4em minmax(0,1fr) 6.2em;gap:10px;align-items:center;font-size:15px;padding-block:5px}
+.bar i{display:block;height:16px;background:var(--blue);border-radius:0 3px 3px 0}
+.bar b{font-weight:500;text-align:right;white-space:nowrap}
+.bar span small{color:var(--soft);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+th{font-weight:500;color:var(--soft);font-size:14px;text-align:left;border-bottom:1px solid var(--ink);padding:8px 10px 8px 0;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:11px 10px 11px 0;vertical-align:top}
+.r{text-align:right;white-space:nowrap}td.r b{font-weight:700}td small{color:var(--soft);font-size:13px;display:block}
+.r+td:not(.r),.r+th:not(.r){padding-left:18px}
+.more{margin:16px auto 0;display:block;cursor:pointer;font-weight:500;padding-inline:22px}
+.none{padding:36px 0;text-align:center;color:var(--soft)}
+.note{background:var(--tint);margin-top:40px;padding-block:26px 34px;font-size:14px;color:var(--soft)}
+.note ul{margin:8px 0 0;padding-left:1.2em}.note h2{font-size:15px;color:var(--ink)}
+.ask{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.ask a{border:1px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:500;font-size:15px;padding:10px 16px;border-radius:6px;background:#fff}.ask a:first-child{background:var(--blue);color:#fff}
+@media(max-width:760px){.nav{display:none}.tel{margin-left:auto}.sum{grid-template-columns:minmax(0,1fr);gap:26px}.f select{flex:1 1 30%}.bar{grid-template-columns:7.6em minmax(0,1fr) 5.6em}
+thead{display:none}tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;border-bottom:1px solid var(--line);padding:12px 0}td,.r+td:not(.r){border:0;padding:0}td:nth-child(1){grid-area:3/1;color:var(--soft);font-size:13px}td:nth-child(2){grid-area:1/1;font-weight:500}td:nth-child(3){grid-area:2/1;font-size:14px}td:nth-child(3) small{display:inline}td:nth-child(4){grid-area:1/2}td:nth-child(5){grid-area:2/2;font-size:14px}td:nth-child(6){grid-area:3/2;color:var(--soft);font-size:13px;text-align:right}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="./">즐거운부동산중개사무소</a>
+  <nav class="nav"><a href="./#listings">매물 목록</a><a href="map.html">지도로 보기</a><a href="price.html" aria-current="page">실거래가</a><a href="./#submit">매물 접수</a><a href="./#office">오시는 길</a></nav>
+  <a class="tel" href="tel:01048990052">010-4899-0052</a>
+</header>
+<div class="top"><div class="w">
+  <h1>천안·아산 공장·토지 실거래가</h1>
+  <p id="when">국토교통부에 신고된 실제 거래 금액입니다.</p>
+  <div class="tabs" role="tablist"><button role="tab" id="t-f" aria-selected="true">공장·창고</button><button role="tab" id="t-l" aria-selected="false">토지</button></div>
+</div></div>
+<main class="w">
+  <div class="f">
+    <select id="s-area" aria-label="지역"></select>
+    <select id="s-use" aria-label="용도지역"></select>
+    <select id="s-how" aria-label="거래 방식"><option value="">거래 방식 전체</option><option value="1">중개거래</option><option value="0">직거래</option></select>
+  </div>
+  <section class="sum" aria-live="polite">
+    <div><h2 id="m-t"></h2><div class="big" id="m-v"></div><p class="sub" id="m-s"></p></div>
+    <div><h2 id="b-t"></h2><div id="bars"></div></div>
+  </section>
+  <h2 id="l-t"></h2>
+  <table><thead><tr><th>계약일</th><th>소재지</th><th id="h-a"></th><th class="r">거래금액</th><th class="r">평당가</th><th>거래 방식</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="none" id="none" hidden>조건에 맞는 거래가 없습니다.</p>
+  <button class="more" id="more" type="button">더 보기</button>
+</main>
+<div class="note"><div class="w">
+  <h2>읽는 방법</h2>
+  <ul>
+    <li>출처: 국토교통부 실거래가 자료(공공데이터포털). 계약 후 신고까지 시간이 걸려 최근 거래는 늦게 나타날 수 있습니다.</li>
+    <li>대표 평당가는 거래를 가격순으로 세웠을 때 가운데 값입니다.</li>
+    <li>공장·창고 평당가는 건물값을 포함한 총액을 대지 면적으로 나눈 값입니다. 지식산업센터(호실별 거래)는 뺐습니다.</li>
+    <li>계약이 해제된 거래, 지분 거래, 도로·하천 같은 땅은 뺐습니다. 여러 필지를 함께 사고판 계약은 필지별로 나뉘어 나올 수 있습니다.</li>
+    <li>같은 지역이라도 도로, 모양, 인허가, 건물 상태에 따라 값이 크게 다릅니다. 참고 자료이며 감정가나 매매가를 보증하지 않습니다.</li>
+  </ul>
+  <div class="ask"><a href="tel:01048990052">내 땅·공장 시세 상담 010-4899-0052</a><a href="./#submit">매물 접수하기</a></div>
+</div></div>
+<script>
+{
+const $=i=>document.getElementById(i),P=3.305785;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const n=v=>Math.round(v).toLocaleString('ko-KR');
+const won=m=>{const e=Math.floor(m/1e4),r=m%1e4;return (e?n(e)+'억':'')+(r?(e?' ':'')+n(r)+'만':'')+'원'};
+const mid=a=>{const s=[...a].sort((x,y)=>x-y),k=s.length;return k?(k%2?s[(k-1)/2]:(s[k/2-1]+s[k/2])/2):0};
+const st={k:'f',area:'',use:'',how:'',show:30};let D=[];
+const group=(L,f)=>{const m=new Map;for(const r of L){const g=f(r);m.has(g)?m.get(g).push(r):m.set(g,[r])}return[...m]};
+const area=r=>st.k==='f'?r.city+' '+r.town:r.town+' '+r.ri;
+function options(){
+  const L=D.filter(r=>r.k===st.k),opt=(el,all,vals)=>{el.innerHTML=`<option value="">${all}</option>`+vals.map(([v,c])=>`<option value="${esc(v)}">${esc(v)} (${c})</option>`).join('')};
+  opt($('s-area'),'지역 전체',group(L,area).map(([g,x])=>[g,x.length]).sort((a,b)=>a[0].localeCompare(b[0],'ko')));
+  opt($('s-use'),'용도지역 전체',group(L,r=>r.use).map(([g,x])=>[g,x.length]).sort((a,b)=>b[1]-a[1]));
+}
+function draw(){
+  const f=st.k==='f',L=D.filter(r=>r.k===st.k&&(!st.area||area(r)===st.area)&&(!st.use||r.use===st.use)&&(st.how===''||String(r.how)===st.how));
+  const pp=L.map(r=>r.pp).sort((a,b)=>a-b);
+  $('m-t').textContent=[st.area||(f?'천안·아산 전체':'성환읍·직산읍'),st.use].filter(Boolean).join(' · ')+' 대표 평당가';
+  $('m-v').innerHTML=L.length?`${n(mid(pp))}<small>만원 / 평</small>`:'–';
+  $('m-s').textContent=!L.length?'':L.length<5?`거래가 ${L.length}건뿐이라 시세로 보기 어렵습니다.`:`거래 ${L.length}건 · 절반은 ${n(pp[Math.floor(pp.length/4)])}만~${n(pp[Math.floor(pp.length*3/4)])}만원 사이`;
+  const byUse=!f&&!st.use||f&&st.area&&!st.use;
+  let G=group(L,byUse?r=>r.use:area).filter(g=>g[1].length>=3).map(([g,x])=>[g,x.length,mid(x.map(r=>r.pp))]).sort((a,b)=>b[1]-a[1]).slice(0,7).sort((a,b)=>b[2]-a[2]);
+  const mx=Math.max(1,...G.map(g=>g[2]));
+  $('b-t').textContent=G.length?(byUse?'용도지역별':'지역별')+' 평당가 (3건 이상)':'';
+  $('bars').innerHTML=G.map(([g,c,v])=>`<div class="bar"><span>${esc(g)} <small>${c}건</small></span><i style="width:${v/mx*100}%"></i><b>${n(v)}만원</b></div>`).join('');
+  $('l-t').textContent=`거래 목록 ${L.length}건`;$('h-a').textContent=f?'대지 · 건물':'면적 · 지목';
+  $('rows').innerHTML=L.slice(0,st.show).map(r=>`<tr><td>${r.date.replaceAll('-','.')}</td><td>${esc([f?r.city:'',r.town,r.ri].filter(Boolean).join(' '))}<small>${esc(r.use)}</small></td><td>${n(r.a/P)}평${f?` · 건물 ${n(r.b/P)}평`:''} <small>${esc(r.sub)}${r.yr?` ${esc(r.yr)}년 준공`:''}</small></td><td class="r"><b>${won(r.w)}</b></td><td class="r">평당 ${n(r.pp)}만원</td><td>${r.how?'중개거래':'직거래'}</td></tr>`).join('');
+  $('none').hidden=!!L.length;$('more').hidden=L.length<=st.show;
+}
+for(const [id,k] of [['s-area','area'],['s-use','use'],['s-how','how']])$(id).addEventListener('change',e=>{st[k]=e.target.value;st.show=30;draw()});
+for(const k of ['f','l'])$('t-'+k).addEventListener('click',()=>{Object.assign(st,{k,area:'',use:'',how:'',show:30});for(const x of ['f','l'])$('t-'+x).setAttribute('aria-selected',x===k);$('s-how').value='';options();draw()});
+$('more').addEventListener('click',()=>{st.show+=50;draw()});
+fetch('deals.json').then(r=>r.json()).then(j=>{
+  D=j.rows.map(([k,date,sgg,town,ri,use,sub,a,b,w,how,yr])=>({k,date,city:sgg.split(' ')[0].replace('시',''),town,ri,use,sub,a,b,w,how,yr,pp:w/(a/P)}));
+  const d=j.date.split('-');$('when').textContent=`국토교통부에 신고된 실제 거래 금액입니다. ${D[D.length-1]?D.map(r=>r.date).sort()[0].slice(0,7).replace('-','년 ').replace(' 0',' ')+'월부터 · ':''}${+d[0]}년 ${+d[1]}월 ${+d[2]}일 조회`;
+  options();draw();
+}).catch(()=>{$('m-t').textContent='자료를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.'});
+}
+</script>
+</body>
+</html>
