@@ -6,14 +6,15 @@ import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY = urllib.parse.unquote(os.environ.get('DATA_GO_KR_KEY', '').strip())
-LAWD = '44133'                       # 천안시 서북구
 TOWNS = ('성환읍', '직산읍')
-KINDS = {'land': 'RTMSDataSvcLandTrade', 'factory': 'RTMSDataSvcInduTrade'}
+SEOBUK, DONGNAM, ASAN = '44133', '44131', '44200'
+# 토지는 성환·직산, 공장·창고는 거래가 적어 천안·아산 전체
+JOBS = [('land', 'RTMSDataSvcLandTrade', SEOBUK, TOWNS)] + [('factory', 'RTMSDataSvcInduTrade', c, None) for c in (SEOBUK, DONGNAM, ASAN)]
 KST = datetime.timezone(datetime.timedelta(hours=9))
 
 
-def get(svc, ym, page):
-    q = urllib.parse.urlencode({'serviceKey': KEY, 'LAWD_CD': LAWD, 'DEAL_YMD': ym, 'pageNo': page, 'numOfRows': 1000})
+def get(svc, lawd, ym, page):
+    q = urllib.parse.urlencode({'serviceKey': KEY, 'LAWD_CD': lawd, 'DEAL_YMD': ym, 'pageNo': page, 'numOfRows': 1000})
     url = f'https://apis.data.go.kr/1613000/{svc}/get{svc}?{q}'
     why = ''
     for n in range(4):
@@ -44,22 +45,22 @@ def main():
     if not KEY:
         sys.exit('DATA_GO_KR_KEY 가 비어 있음')
     out, seen = [], collections.Counter()
-    for kind, svc in KINDS.items():
+    for kind, svc, lawd, towns in JOBS:
         for ym in months(13):
             page = 1
             while True:
-                x = get(svc, ym, page)
+                x = get(svc, lawd, ym, page)
                 items = x.findall('.//item')
                 for it in items:
                     d = {c.tag: (c.text or '').strip() for c in it}
                     seen[kind] += 1
-                    if d.get('umdNm', '').split(' ')[0] in TOWNS:
+                    if not towns or d.get('umdNm', '').split(' ')[0] in towns:
                         out.append({'kind': kind, **d})
                 if page * 1000 >= int(x.findtext('.//totalCount') or 0):
                     break
                 page += 1
             time.sleep(.2)
-    print('서북구 전체', dict(seen), '/ 성환·직산', dict(collections.Counter(d['kind'] for d in out)))
+    print('받은 건수', dict(seen), '/ 저장', dict(collections.Counter(d['kind'] for d in out)))
     json.dump({'fetched': datetime.datetime.now(KST).isoformat(timespec='minutes'), 'raw': out},
               open(os.path.join(ROOT, 'deals_raw.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 
